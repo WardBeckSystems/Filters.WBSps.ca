@@ -185,13 +185,16 @@ const M462A_PANEL: Panel = {
 /** The M462B (editor.rs, 176 × 770 from the photo): HF red, HMF amber, LMF yellow, LF green, EQ IN at the foot. */
 const Q5: [number, string][] = [[0, '.5'], [1, '3']];
 type Band = { name: string; key: string; cap: PanelKnob['cap']; hz: [number, number]; scale: [number, string][]; q?: boolean };
+/** the M462B's Q under its frequency: further down than the M462A's, the panel has the room (user, 2026-12-04: "fan
+ *  this downwards ... use the space") */
+const B_Q_UNDER = 62;
 const band = (b: Band, g: number): PanelItem[] => [
   vText(V176, 100, g - DROP - 12, b.name, 12),
   ...vElbow(V176, [50, g - DROP], [126, g]),
   ...(b.q ? [
-    vWire(V176, [50, g - DROP], [50, g - DROP + Q_UNDER]),
-    vKnob(V176, { key: `${b.key}_q`, label: 'Q', min: 0.5, max: 3, step: 0.05 }, 50, g - DROP + Q_UNDER, false, 'black', Q5, 6),
-    vText(V176, 50, g - DROP + Q_UNDER + 32, 'Q', 10),
+    vWire(V176, [50, g - DROP], [50, g - DROP + B_Q_UNDER]),
+    vKnob(V176, { key: `${b.key}_q`, label: 'Q', min: 0.5, max: 3, step: 0.05 }, 50, g - DROP + B_Q_UNDER, false, 'black', Q5, 6),
+    vText(V176, 50, g - DROP + B_Q_UNDER + 32, 'Q', 10),
   ] : []),
   vKnob(V176, Hz(`${b.key}_hz`, ...b.hz), 50, g - DROP, false, b.cap, b.scale, 9),
   vKnob(V176, dB(`${b.key}_gain_db`, 14), 126, g, false, b.cap, GAIN14, 11),
@@ -203,11 +206,11 @@ const B_BANDS: Band[] = [
   { name: 'LF', key: 'lf', cap: 'green', hz: [30, 400], scale: [[0, '30'], [0.5, '120'], [1, '400']] },
 ];
 const M462B_PANEL: Panel = {
-  w: +(176 * V176.k).toFixed(2), top: 172, bottom: 33,
+  w: +(176 * V176.k).toFixed(2), top: 172, bottom: 18,
   items: [
-    ...gains(115, 128, 4).flatMap((g, i) => band(B_BANDS[i], g)),
-    vText(V176, 88, 576, 'EQ IN', 11),
-    ...inRow(+(176 * V176.k).toFixed(2), vAt(V176, 0, 603)[1], 'eq_in', 'EQ IN'),
+    ...gains(112, 144, 4).flatMap((g, i) => band(B_BANDS[i], g)),
+    vText(V176, 88, 618, 'EQ IN', 11),
+    ...inRow(+(176 * V176.k).toFixed(2), vAt(V176, 0, 645)[1], 'eq_in', 'EQ IN'),
   ],
 };
 
