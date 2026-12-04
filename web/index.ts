@@ -35,11 +35,26 @@ const M464_PANEL: Panel = {
     { kind: 'led', label: 'HF CUT in', at: [31.81, 125.98], colour: 'red', when: ['hf_in'] },
     cut('lf', 'LF CUT', ['27', '45', '70', '100', '150', '220', '330', '500', '1k', '2k', '4k'], [21.23, 68.75], 12, 'green'),
     { kind: 'text', at: [21.23, 57], s: 'Hz', size: 2.3 },
-    { kind: 'wire', from: [11.5, 41.92], to: [31.96, 41.92] },
-    { kind: 'push', key: 'lf_in', label: 'LF CUT in', at: [11.5, 41.92], d: 8.4, colour: 'red' },
-    { kind: 'text', at: [4, 41.92], s: 'LF', size: 2.5, down: true },
-    { kind: 'led', label: 'LF CUT in', at: [31.96, 41.92], colour: 'red', when: ['lf_in'] },
+    { kind: 'wire', from: [11.5, 35.5], to: [31.96, 35.5] },
+    { kind: 'push', key: 'lf_in', label: 'LF CUT in', at: [11.5, 35.5], d: 8.4, colour: 'red' },
+    { kind: 'text', at: [4, 35.5], s: 'LF', size: 2.5, down: true },
+    { kind: 'led', label: 'LF CUT in', at: [31.96, 35.5], colour: 'red', when: ['lf_in'] },
   ],
+};
+
+/**
+ * The IN key's row on every module as the M464 and M462 have it (user, 2026-12-04: "these should all look like the
+ * EQ and m464 filter: red button, line, then LIGHT"; the M404 keeps its white key and yellow lamp): the key, a
+ * line across to its lamp, at the M464's places across the panel (a fifth and three fifths of its width), low on
+ * the panel, just above the module's name ("make them lower").
+ */
+const inRow = (w: number, y: number, key: string, label: string, key_: 'red' | 'white' = 'red', lamp: 'red' | 'amber' = 'red'): PanelItem[] => {
+  const a = +(w * 0.215).toFixed(2), b = +(w * 0.597).toFixed(2);
+  return [
+    { kind: 'wire', from: [a, y], to: [b, y] },
+    { kind: 'push', key, label, at: [a, y], d: 8.4, colour: key_ },
+    { kind: 'led', label, at: [b, y], colour: lamp, when: [key] },
+  ];
 };
 
 /** The M404A outline drawing (404-04-010): HF CUT ×1K, the HI / BOTH / LO selector, LF CUT ×100, EQUALIZER ON and
@@ -53,9 +68,8 @@ const M404_PANEL: Panel = {
       fmt: (v) => ['HI', 'BOTH', 'LO'][Math.round(v)] ?? '', scale: [[0, 'HI'], [1, 'BOTH'], [2, 'LO']] },
     cut('lf', 'LF CUT', ['OFF', '.7', '1', '1.5', '2.5', '5', '10', '20', '30', '40', '50'], [20, 53.6], 13, 'black'),
     { kind: 'text', at: [20, 40.5], s: 'LF CUT ×100', size: 2.4 },
-    { kind: 'push', key: 'eq_on', label: 'EQUALIZER ON', at: [11, 22.5], d: 8.4, colour: 'white' },
-    { kind: 'led', label: 'EQUALIZER ON', at: [29.5, 22.5], colour: 'amber', when: ['eq_on'] },
-    { kind: 'text', at: [20, 15.6], s: 'EQ ON', size: 2.3 },
+    { kind: 'text', at: [20, 26], s: 'EQ ON', size: 2.3 },
+    ...inRow(40.13, 19, 'eq_on', 'EQUALIZER ON', 'white', 'amber'),
   ],
 };
 
@@ -101,7 +115,7 @@ const m = (x: number, y: number): [number, number] => [y, 702 - x];
 const M462_PANEL: Panel = {
   w: +(159 * V462.k).toFixed(2), top: 172, bottom: 10,
   items: [
-    vWire(V462, m(90, 62), m(90, 105)),
+    vWire(V462, m(62, 62), m(62, 105)),
     vWire(V462, m(175, 112), m(238, 112)), vWire(V462, m(238, 112), m(238, 65)),
     vWire(V462, m(365, 112), m(424, 112)), vWire(V462, m(424, 112), m(424, 65)),
     vWire(V462, m(555, 112), m(616, 112)), vWire(V462, m(616, 112), m(616, 65)),
@@ -124,9 +138,9 @@ const M462_PANEL: Panel = {
     vText(V462, ...m(200, 135), 'LF', 13),
     vKnob(V462, Hz('lf_hz', 25, 400), ...m(238, 45), false, 'green', [[0, '25'], [0.25, '40'], [0.6, '140'], [0.8, '200'], [1, '400']], 6),
     // EQ IN (red) and its lamp
-    vText(V462, ...m(117, 45), 'EQ', 12),
-    vPush(V462, 'eq_in', 'EQ IN', ...m(90, 45), true, 'red'),
-    { kind: 'led', label: 'EQ IN', at: vAt(V462, ...m(90, 116)), colour: 'red', when: ['eq_in'] },
+    vText(V462, ...m(89, 45), 'EQ', 12),
+    vPush(V462, 'eq_in', 'EQ IN', ...m(62, 45), true, 'red'),
+    { kind: 'led', label: 'EQ IN', at: vAt(V462, ...m(62, 116)), colour: 'red', when: ['eq_in'] },
   ],
 };
 
@@ -135,27 +149,32 @@ const M462A_PANEL: Panel = {
   w: +(176 * V176.k).toFixed(2), top: 172, bottom: 35,
   items: [
     vText(V176, 88, 50, 'HF', 12),
-    ...vElbow(V176, [130, 87 - OFF], [50, 87 + OFF]),
-    vKnob(V176, dB('hf_gain_db', 14), 50, 87 + OFF, false, 'red', GAIN14, 11),
-    vPush(V176, 'hf_10k', 'HF 10k (out: 3k)', 130, 87 - OFF, false, 'white'),
-    vText(V176, 130, 66 - OFF, 'SHELF', 8.5), vText(V176, 130, 108 - OFF, '10k / 3k', 8),
+    // the gain (up and down) on the right, as on the M462 and M462B (user, 2026-12-04)
+    ...vElbow(V176, [50, 87 - OFF], [126, 87 + OFF]),
+    vKnob(V176, dB('hf_gain_db', 14), 126, 87 + OFF, false, 'red', GAIN14, 11),
+    vPush(V176, 'hf_10k', 'HF 10k (out: 3k)', 50, 87 - OFF, false, 'white'),
+    vText(V176, 50, 66 - OFF, 'SHELF', 8.5), vText(V176, 50, 108 - OFF, '10k / 3k', 8),
     vText(V176, 152, 156, 'MID', 12),
     ...vElbow(V176, [50, 191 - OFF], [126, 191 + OFF]),
+    // the Q tucked under the frequency it shapes, a line down to it (user, 2026-12-04)
+    vWire(V176, [50, 191 - OFF], [50, 250]),
     vKnob(V176, Hz('mid_hz', 200, 7000), 50, 191 - OFF, false, 'yellow', [[0, '.2'], [0.35, '1'], [0.7, '3'], [1, '7k']], 9),
     vKnob(V176, dB('mid_gain_db', 14), 126, 191 + OFF, false, 'yellow', GAIN14, 11),
-    vKnob(V176, { key: 'mid_q', label: 'Q', min: 0.6, max: 2.5, step: 0.05 }, 88, 260, false, 'black', [[0, '.6'], [1, '2.5']], 6),
-    vText(V176, 88, 296, 'Q', 10),
+    vKnob(V176, { key: 'mid_q', label: 'Q', min: 0.6, max: 2.5, step: 0.05 }, 50, 250, false, 'black', [[0, '.6'], [1, '2.5']], 6),
+    vText(V176, 50, 284, 'Q', 10),
     vText(V176, 88, 312, 'LF', 12),
-    ...vElbow(V176, [130, 345 - OFF], [50, 345 + OFF]),
-    vKnob(V176, dB('lf_gain_db', 14), 50, 345 + OFF, false, 'green', GAIN14, 11),
-    vPush(V176, 'lf_150', 'LF 150 (out: 50)', 130, 345 - OFF, false, 'white'),
-    vText(V176, 130, 324 - OFF, '50 / 150', 8.5),
-    vPush(V176, 'lf_shelf', 'LF SHELF', 88, 407, false, 'white'),
-    vText(V176, 88, 428, 'LF SHELF', 8.5),
+    ...vElbow(V176, [50, 345 - OFF], [126, 345 + OFF]),
+    // the shape keys and the Qs on the left, the filter's side (user, 2026-12-04)
+    vWire(V176, [50, 345 - OFF], [50, 407]),
+    vKnob(V176, dB('lf_gain_db', 14), 126, 345 + OFF, false, 'green', GAIN14, 11),
+    vPush(V176, 'lf_150', 'LF 150 (out: 50)', 50, 345 - OFF, false, 'white'),
+    vText(V176, 50, 324 - OFF, '50 / 150', 8.5),
+    vPush(V176, 'lf_shelf', 'LF SHELF', 50, 407, false, 'white'),
+    vText(V176, 50, 428, 'LF SHELF', 8.5),
     vKnob(V176, { key: 'drive_pct', label: 'OPAMP SAT', min: 0, max: 100, step: 1, unit: '%' }, 88, 480, false, 'white', [[0, '0'], [0.5, '50'], [1, '100']], 6),
     vText(V176, 88, 516, 'OPAMP SAT', 8.5),
-    vText(V176, 88, 547, 'EQ IN', 11),
-    vPush(V176, 'eq_in', 'EQ IN', 88, 574, true, 'red'),
+    vText(V176, 88, 568, 'EQ IN', 11),
+    ...inRow(+(176 * V176.k).toFixed(2), vAt(V176, 0, 595)[1], 'eq_in', 'EQ IN'),
   ],
 };
 
@@ -170,22 +189,24 @@ const M462B_PANEL: Panel = {
     vKnob(V176, dB('hf_gain_db', 14), 126, 90 + OFF, false, 'red', GAIN14, 11),
     vText(V176, 88, 145, 'HMF', 12),
     ...vElbow(V176, [50, 180 - OFF], [126, 180 + OFF]),
+    vWire(V176, [50, 180 - OFF], [50, 238]),
     vKnob(V176, Hz('hmf_hz', 800, 8000), 50, 180 - OFF, false, 'amber', [[0, '.8k'], [0.5, '3'], [1, '8']], 9),
     vKnob(V176, dB('hmf_gain_db', 14), 126, 180 + OFF, false, 'amber', GAIN14, 11),
-    vKnob(V176, { key: 'hmf_q', label: 'Q', min: 0.5, max: 3, step: 0.05 }, 88, 245, false, 'black', Q5, 6),
-    vText(V176, 88, 280, 'Q', 10),
+    vKnob(V176, { key: 'hmf_q', label: 'Q', min: 0.5, max: 3, step: 0.05 }, 50, 238, false, 'black', Q5, 6),
+    vText(V176, 50, 272, 'Q', 10),
     vText(V176, 88, 295, 'LMF', 12),
     ...vElbow(V176, [50, 330 - OFF], [126, 330 + OFF]),
+    vWire(V176, [50, 330 - OFF], [50, 388]),
     vKnob(V176, Hz('lmf_hz', 150, 2000), 50, 330 - OFF, false, 'yellow', [[0, '150'], [0.5, '600'], [1, '2k']], 9),
     vKnob(V176, dB('lmf_gain_db', 14), 126, 330 + OFF, false, 'yellow', GAIN14, 11),
-    vKnob(V176, { key: 'lmf_q', label: 'Q', min: 0.5, max: 3, step: 0.05 }, 88, 395, false, 'black', Q5, 6),
-    vText(V176, 88, 430, 'Q', 10),
+    vKnob(V176, { key: 'lmf_q', label: 'Q', min: 0.5, max: 3, step: 0.05 }, 50, 388, false, 'black', Q5, 6),
+    vText(V176, 50, 422, 'Q', 10),
     vText(V176, 88, 445, 'LF', 12),
     ...vElbow(V176, [50, 480 - OFF], [126, 480 + OFF]),
     vKnob(V176, Hz('lf_hz', 30, 400), 50, 480 - OFF, false, 'green', [[0, '30'], [0.5, '120'], [1, '400']], 9),
     vKnob(V176, dB('lf_gain_db', 14), 126, 480 + OFF, false, 'green', GAIN14, 11),
-    vText(V176, 88, 557, 'EQ IN', 11),
-    vPush(V176, 'eq_in', 'EQ IN', 88, 584, true, 'red'),
+    vText(V176, 88, 576, 'EQ IN', 11),
+    ...inRow(+(176 * V176.k).toFixed(2), vAt(V176, 0, 603)[1], 'eq_in', 'EQ IN'),
   ],
 };
 
