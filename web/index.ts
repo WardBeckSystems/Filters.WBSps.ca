@@ -10,7 +10,7 @@
  *   M462B  Parametric EQ (1974): LF, LMF and HMF with Q, HF
  */
 
-import { InsertRack, type InsertFace, type Panel, type PanelKnob } from '../../src/modules/insert-rack';
+import { InsertRack, type InsertFace, type Panel, type PanelItem, type PanelKnob } from '../../src/modules/insert-rack';
 
 const hzs = (a: number[], off?: number) => a.map((v, i) => (i === off ? 'OFF' : v >= 1000 ? `${v / 1000}k` : `${v}`));
 
@@ -59,6 +59,119 @@ const M404_PANEL: Panel = {
   ],
 };
 
+/**
+ * The M462, M462A and M462B as their VST3 / CLAP faces draw them (user, 2026-12-03: "dont look like their VST
+ * equivalent"): each module repo's SOFTWARE/plugin/src/editor.rs, its drawing units turned to mm. The M462A and
+ * M462B lay out 176 × 770 units across a 1.6 × 7 in panel; the M462 is the rack drawing's 159 × 702. Knob and key
+ * sizes are the plugin kit's (Ward-Beck-Plugin-Core panel: knob skirt 21 / 29 units, key ring 14 / 19.5), the
+ * scales its legends at their places along the travel.
+ */
+type Vst = { k: number; len: number };
+const V462: Vst = { k: 178 / 702, len: 702 }, V176: Vst = { k: 178 / 770, len: 770 };
+const vAt = (v: Vst, across: number, down: number): [number, number] => [+(across * v.k).toFixed(2), +((v.len - down) * v.k).toFixed(2)];
+type Range = { key: string; label: string; min: number; max: number; log?: boolean; step?: number; unit?: string };
+/** the value at a place (0 … 1) along a knob's travel */
+const along = (r: Range, t: number) => (r.log ? r.min * (r.max / r.min) ** t : r.min + (r.max - r.min) * t);
+const vKnob = (v: Vst, r: Range, across: number, down: number, large: boolean, cap: PanelKnob['cap'], scale: [number, string][], ticks: number): PanelKnob => ({
+  kind: 'knob', ...r, cap, ticks, at: vAt(v, across, down), d: +((large ? 58 : 42) * v.k).toFixed(2),
+  scale: scale.map(([t, l]) => [along(r, t), l] as [number, string]),
+});
+const vPush = (v: Vst, key: string, label: string, across: number, down: number, large: boolean, colour: 'red' | 'white' | 'black'): PanelItem =>
+  ({ kind: 'push', key, label, at: vAt(v, across, down), d: +((large ? 39 : 28) * v.k).toFixed(2), colour });
+const vText = (v: Vst, across: number, down: number, s: string, size: number): PanelItem => ({ kind: 'text', at: vAt(v, across, down), s, size: +(size * v.k).toFixed(2) });
+const vWire = (v: Vst, a: [number, number], b: [number, number]): PanelItem => ({ kind: 'wire', from: vAt(v, a[0], a[1]), to: vAt(v, b[0], b[1]) });
+
+const GAIN15: [number, string][] = [[0, '15'], [0.1667, '10'], [0.333, '5'], [0.5, '0'], [0.667, '5'], [0.833, '10'], [1, '15']];
+const GAIN14: [number, string][] = [[0, '-14'], [0.25, '-7'], [0.5, '0'], [0.75, '+7'], [1, '+14']];
+const dB = (key: string, max: number): Range => ({ key, label: 'dB', min: -max, max, step: 0.5, unit: 'dB' });
+const Hz = (key: string, min: number, max: number): Range => ({ key, label: 'Hz', min, max, log: true, unit: 'Hz' });
+
+/** The M462 (editor.rs: x along the module from the thumb screw, y across): down = 702 − x, across = y. */
+const m = (x: number, y: number): [number, number] => [y, 702 - x];
+const M462_PANEL: Panel = {
+  w: +(159 * V462.k).toFixed(2), top: 172, bottom: 10,
+  items: [
+    vWire(V462, m(90, 62), m(90, 105)),
+    vWire(V462, m(175, 112), m(238, 112)), vWire(V462, m(238, 112), m(238, 65)),
+    vWire(V462, m(365, 112), m(424, 112)), vWire(V462, m(424, 112), m(424, 65)),
+    vWire(V462, m(555, 112), m(616, 112)), vWire(V462, m(616, 112), m(616, 65)),
+    // HF (red): BELL, gain, frequency
+    vText(V462, ...m(542, 45), 'BELL', 8.5),
+    vPush(V462, 'hf_bell', 'HF BELL', ...m(520, 45), false, 'white'),
+    vKnob(V462, dB('hf_gain_db', 15), ...m(520, 112), true, 'red', GAIN15, 11),
+    vText(V462, ...m(580, 135), 'HF', 13),
+    vKnob(V462, Hz('hf_hz', 1600, 24000), ...m(616, 45), false, 'red', [[0, '1.6'], [0.3, '4'], [0.6, '10'], [1, '24']], 8),
+    // MF (yellow): HI Q, gain, frequency
+    vText(V462, ...m(315, 19), 'H', 11), vText(V462, ...m(315, 72), 'L', 11), vText(V462, ...m(352, 45), 'Q', 12),
+    vPush(V462, 'mf_q_high', 'MF HI Q', ...m(332, 45), false, 'white'),
+    vKnob(V462, dB('mf_gain_db', 15), ...m(332, 112), true, 'yellow', GAIN15, 11),
+    vText(V462, ...m(388, 135), 'MF', 13),
+    vKnob(V462, Hz('mf_hz', 400, 5400), ...m(424, 45), false, 'yellow', [[0, '.4'], [0.35, '1.2'], [0.7, '3'], [1, '5.4']], 8),
+    // LF (green): BELL, gain, frequency
+    vText(V462, ...m(165, 45), 'BELL', 8.5),
+    vPush(V462, 'lf_bell', 'LF BELL', ...m(143, 45), false, 'white'),
+    vKnob(V462, dB('lf_gain_db', 15), ...m(143, 112), true, 'green', GAIN15, 11),
+    vText(V462, ...m(200, 135), 'LF', 13),
+    vKnob(V462, Hz('lf_hz', 25, 400), ...m(238, 45), false, 'green', [[0, '25'], [0.25, '40'], [0.6, '140'], [0.8, '200'], [1, '400']], 6),
+    // EQ IN (red) and its lamp
+    vText(V462, ...m(117, 45), 'EQ', 12),
+    vPush(V462, 'eq_in', 'EQ IN', ...m(90, 45), true, 'red'),
+    { kind: 'led', label: 'EQ IN', at: vAt(V462, ...m(90, 116)), colour: 'red', when: ['eq_in'] },
+  ],
+};
+
+/** The M462A (editor.rs, 176 × 770 from the photo): HF red, MID yellow, LF green, OPAMP SAT, EQ IN at the foot. */
+const M462A_PANEL: Panel = {
+  w: +(176 * V176.k).toFixed(2), top: 172, bottom: 35,
+  items: [
+    vText(V176, 88, 58, 'HF', 12),
+    vKnob(V176, dB('hf_gain_db', 14), 50, 95, false, 'red', GAIN14, 11),
+    vPush(V176, 'hf_10k', 'HF 10k (out: 3k)', 130, 95, false, 'white'),
+    vText(V176, 130, 74, 'SHELF', 8.5), vText(V176, 130, 116, '10k / 3k', 8),
+    vText(V176, 88, 150, 'MID', 12),
+    vKnob(V176, Hz('mid_hz', 200, 7000), 50, 185, false, 'yellow', [[0, '.2'], [0.35, '1'], [0.7, '3'], [1, '7k']], 9),
+    vKnob(V176, dB('mid_gain_db', 14), 126, 185, false, 'yellow', GAIN14, 11),
+    vKnob(V176, { key: 'mid_q', label: 'Q', min: 0.6, max: 2.5, step: 0.05 }, 88, 260, false, 'black', [[0, '.6'], [1, '2.5']], 6),
+    vText(V176, 88, 296, 'Q', 10),
+    vText(V176, 88, 312, 'LF', 12),
+    vKnob(V176, dB('lf_gain_db', 14), 50, 345, false, 'green', GAIN14, 11),
+    vPush(V176, 'lf_150', 'LF 150 (out: 50)', 130, 345, false, 'white'),
+    vText(V176, 130, 324, '50 / 150', 8.5),
+    vPush(V176, 'lf_shelf', 'LF SHELF', 88, 407, false, 'white'),
+    vText(V176, 88, 428, 'LF SHELF', 8.5),
+    vKnob(V176, { key: 'drive_pct', label: 'OPAMP SAT', min: 0, max: 100, step: 1, unit: '%' }, 88, 480, false, 'white', [[0, '0'], [0.5, '50'], [1, '100']], 6),
+    vText(V176, 88, 516, 'OPAMP SAT', 8.5),
+    vText(V176, 88, 547, 'EQ IN', 11),
+    vPush(V176, 'eq_in', 'EQ IN', 88, 574, true, 'red'),
+  ],
+};
+
+/** The M462B (editor.rs, 176 × 770 from the photo): HF red, HMF amber, LMF yellow, LF green, EQ IN at the foot. */
+const Q5: [number, string][] = [[0, '.5'], [1, '3']];
+const M462B_PANEL: Panel = {
+  w: +(176 * V176.k).toFixed(2), top: 172, bottom: 33,
+  items: [
+    vText(V176, 88, 55, 'HF', 12),
+    vKnob(V176, Hz('hf_hz', 3000, 16000), 50, 90, false, 'red', [[0, '3k'], [0.5, '8'], [1, '16']], 9),
+    vKnob(V176, dB('hf_gain_db', 14), 126, 90, false, 'red', GAIN14, 11),
+    vText(V176, 88, 145, 'HMF', 12),
+    vKnob(V176, Hz('hmf_hz', 800, 8000), 50, 180, false, 'amber', [[0, '.8k'], [0.5, '3'], [1, '8']], 9),
+    vKnob(V176, dB('hmf_gain_db', 14), 126, 180, false, 'amber', GAIN14, 11),
+    vKnob(V176, { key: 'hmf_q', label: 'Q', min: 0.5, max: 3, step: 0.05 }, 88, 245, false, 'black', Q5, 6),
+    vText(V176, 88, 280, 'Q', 10),
+    vText(V176, 88, 295, 'LMF', 12),
+    vKnob(V176, Hz('lmf_hz', 150, 2000), 50, 330, false, 'yellow', [[0, '150'], [0.5, '600'], [1, '2k']], 9),
+    vKnob(V176, dB('lmf_gain_db', 14), 126, 330, false, 'yellow', GAIN14, 11),
+    vKnob(V176, { key: 'lmf_q', label: 'Q', min: 0.5, max: 3, step: 0.05 }, 88, 395, false, 'black', Q5, 6),
+    vText(V176, 88, 430, 'Q', 10),
+    vText(V176, 88, 445, 'LF', 12),
+    vKnob(V176, Hz('lf_hz', 30, 400), 50, 480, false, 'green', [[0, '30'], [0.5, '120'], [1, '400']], 9),
+    vKnob(V176, dB('lf_gain_db', 14), 126, 480, false, 'green', GAIN14, 11),
+    vText(V176, 88, 557, 'EQ IN', 11),
+    vPush(V176, 'eq_in', 'EQ IN', 88, 584, true, 'red'),
+  ],
+};
+
 export const FILTER_FACES: InsertFace[] = [
   {
     id: 'M464', label: 'HP / LP Filter', panel: M464_PANEL,
@@ -84,7 +197,7 @@ export const FILTER_FACES: InsertFace[] = [
     ],
   },
   {
-    id: 'M462', label: 'Equalizer', inKey: 'eq_in',
+    id: 'M462', label: 'Equalizer', inKey: 'eq_in', panel: M462_PANEL,
     groups: [
       { title: 'LF', ctls: [
         { kind: 'key', key: 'lf_bell', label: 'BELL' },
@@ -104,7 +217,7 @@ export const FILTER_FACES: InsertFace[] = [
     ],
   },
   {
-    id: 'M462A', label: 'Equalizer', inKey: 'eq_in',
+    id: 'M462A', label: 'Equalizer', inKey: 'eq_in', panel: M462A_PANEL,
     groups: [
       { title: 'LF', ctls: [
         { kind: 'key', key: 'lf_150', label: '150', title: 'LF at 150 Hz (out: 50 Hz)' },
@@ -124,7 +237,7 @@ export const FILTER_FACES: InsertFace[] = [
     ],
   },
   {
-    id: 'M462B', label: 'Parametric EQ', inKey: 'eq_in',
+    id: 'M462B', label: 'Parametric EQ', inKey: 'eq_in', panel: M462B_PANEL,
     groups: [
       { title: 'LF', ctls: [
         { kind: 'knob', key: 'lf_hz', cap: 'green', ticks: 9, label: 'Hz', min: 30, max: 400, log: true, unit: 'Hz' },
