@@ -172,7 +172,7 @@ const M462B_PANEL: Panel = {
   ],
 };
 
-export const FILTER_FACES: InsertFace[] = [
+const ONE_OF_EACH: InsertFace[] = [
   {
     id: 'M464', label: 'HP / LP Filter', panel: M464_PANEL,
     groups: [
@@ -260,6 +260,9 @@ export const FILTER_FACES: InsertFace[] = [
     ],
   },
 ];
+
+/** Two of each, a rack of ten (user, 2026-12-03): M464 … M462B, then M464.2 … M462B.2 */
+export const FILTER_FACES: InsertFace[] = [1, 2].flatMap((n) => ONE_OF_EACH.map((f) => (n === 1 ? f : { ...f, id: `${f.id}.${n}` })));
 
 export class FiltersView {
   constructor(private el: HTMLElement) {}
