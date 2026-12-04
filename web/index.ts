@@ -81,6 +81,16 @@ const vPush = (v: Vst, key: string, label: string, across: number, down: number,
 const vText = (v: Vst, across: number, down: number, s: string, size: number): PanelItem => ({ kind: 'text', at: vAt(v, across, down), s, size: +(size * v.k).toFixed(2) });
 const vWire = (v: Vst, a: [number, number], b: [number, number]): PanelItem => ({ kind: 'wire', from: vAt(v, a[0], a[1]), to: vAt(v, b[0], b[1]) });
 
+/**
+ * A band's frequency control wired to its gain knob as on the M462 (user, 2026-12-04: "I want the line from knob to
+ * knob … and the offset by 90 degrees"): the two sit OFF apart, the frequency up and the gain down, and the line runs
+ * across from the frequency control, then turns 90° down into the gain knob at its 0.
+ */
+const OFF = 15;
+const vElbow = (v: Vst, from: [number, number], gain: [number, number]): PanelItem[] => [
+  vWire(v, from, [gain[0], from[1]]), vWire(v, [gain[0], from[1]], gain),
+];
+
 const GAIN15: [number, string][] = [[0, '15'], [0.1667, '10'], [0.333, '5'], [0.5, '0'], [0.667, '5'], [0.833, '10'], [1, '15']];
 const GAIN14: [number, string][] = [[0, '-14'], [0.25, '-7'], [0.5, '0'], [0.75, '+7'], [1, '+14']];
 const dB = (key: string, max: number): Range => ({ key, label: 'dB', min: -max, max, step: 0.5, unit: 'dB' });
@@ -124,19 +134,22 @@ const M462_PANEL: Panel = {
 const M462A_PANEL: Panel = {
   w: +(176 * V176.k).toFixed(2), top: 172, bottom: 35,
   items: [
-    vText(V176, 88, 58, 'HF', 12),
-    vKnob(V176, dB('hf_gain_db', 14), 50, 95, false, 'red', GAIN14, 11),
-    vPush(V176, 'hf_10k', 'HF 10k (out: 3k)', 130, 95, false, 'white'),
-    vText(V176, 130, 74, 'SHELF', 8.5), vText(V176, 130, 116, '10k / 3k', 8),
-    vText(V176, 88, 150, 'MID', 12),
-    vKnob(V176, Hz('mid_hz', 200, 7000), 50, 185, false, 'yellow', [[0, '.2'], [0.35, '1'], [0.7, '3'], [1, '7k']], 9),
-    vKnob(V176, dB('mid_gain_db', 14), 126, 185, false, 'yellow', GAIN14, 11),
+    vText(V176, 88, 50, 'HF', 12),
+    ...vElbow(V176, [130, 87 - OFF], [50, 87 + OFF]),
+    vKnob(V176, dB('hf_gain_db', 14), 50, 87 + OFF, false, 'red', GAIN14, 11),
+    vPush(V176, 'hf_10k', 'HF 10k (out: 3k)', 130, 87 - OFF, false, 'white'),
+    vText(V176, 130, 66 - OFF, 'SHELF', 8.5), vText(V176, 130, 108 - OFF, '10k / 3k', 8),
+    vText(V176, 152, 156, 'MID', 12),
+    ...vElbow(V176, [50, 191 - OFF], [126, 191 + OFF]),
+    vKnob(V176, Hz('mid_hz', 200, 7000), 50, 191 - OFF, false, 'yellow', [[0, '.2'], [0.35, '1'], [0.7, '3'], [1, '7k']], 9),
+    vKnob(V176, dB('mid_gain_db', 14), 126, 191 + OFF, false, 'yellow', GAIN14, 11),
     vKnob(V176, { key: 'mid_q', label: 'Q', min: 0.6, max: 2.5, step: 0.05 }, 88, 260, false, 'black', [[0, '.6'], [1, '2.5']], 6),
     vText(V176, 88, 296, 'Q', 10),
     vText(V176, 88, 312, 'LF', 12),
-    vKnob(V176, dB('lf_gain_db', 14), 50, 345, false, 'green', GAIN14, 11),
-    vPush(V176, 'lf_150', 'LF 150 (out: 50)', 130, 345, false, 'white'),
-    vText(V176, 130, 324, '50 / 150', 8.5),
+    ...vElbow(V176, [130, 345 - OFF], [50, 345 + OFF]),
+    vKnob(V176, dB('lf_gain_db', 14), 50, 345 + OFF, false, 'green', GAIN14, 11),
+    vPush(V176, 'lf_150', 'LF 150 (out: 50)', 130, 345 - OFF, false, 'white'),
+    vText(V176, 130, 324 - OFF, '50 / 150', 8.5),
     vPush(V176, 'lf_shelf', 'LF SHELF', 88, 407, false, 'white'),
     vText(V176, 88, 428, 'LF SHELF', 8.5),
     vKnob(V176, { key: 'drive_pct', label: 'OPAMP SAT', min: 0, max: 100, step: 1, unit: '%' }, 88, 480, false, 'white', [[0, '0'], [0.5, '50'], [1, '100']], 6),
@@ -152,21 +165,25 @@ const M462B_PANEL: Panel = {
   w: +(176 * V176.k).toFixed(2), top: 172, bottom: 33,
   items: [
     vText(V176, 88, 55, 'HF', 12),
-    vKnob(V176, Hz('hf_hz', 3000, 16000), 50, 90, false, 'red', [[0, '3k'], [0.5, '8'], [1, '16']], 9),
-    vKnob(V176, dB('hf_gain_db', 14), 126, 90, false, 'red', GAIN14, 11),
+    ...vElbow(V176, [50, 90 - OFF], [126, 90 + OFF]),
+    vKnob(V176, Hz('hf_hz', 3000, 16000), 50, 90 - OFF, false, 'red', [[0, '3k'], [0.5, '8'], [1, '16']], 9),
+    vKnob(V176, dB('hf_gain_db', 14), 126, 90 + OFF, false, 'red', GAIN14, 11),
     vText(V176, 88, 145, 'HMF', 12),
-    vKnob(V176, Hz('hmf_hz', 800, 8000), 50, 180, false, 'amber', [[0, '.8k'], [0.5, '3'], [1, '8']], 9),
-    vKnob(V176, dB('hmf_gain_db', 14), 126, 180, false, 'amber', GAIN14, 11),
+    ...vElbow(V176, [50, 180 - OFF], [126, 180 + OFF]),
+    vKnob(V176, Hz('hmf_hz', 800, 8000), 50, 180 - OFF, false, 'amber', [[0, '.8k'], [0.5, '3'], [1, '8']], 9),
+    vKnob(V176, dB('hmf_gain_db', 14), 126, 180 + OFF, false, 'amber', GAIN14, 11),
     vKnob(V176, { key: 'hmf_q', label: 'Q', min: 0.5, max: 3, step: 0.05 }, 88, 245, false, 'black', Q5, 6),
     vText(V176, 88, 280, 'Q', 10),
     vText(V176, 88, 295, 'LMF', 12),
-    vKnob(V176, Hz('lmf_hz', 150, 2000), 50, 330, false, 'yellow', [[0, '150'], [0.5, '600'], [1, '2k']], 9),
-    vKnob(V176, dB('lmf_gain_db', 14), 126, 330, false, 'yellow', GAIN14, 11),
+    ...vElbow(V176, [50, 330 - OFF], [126, 330 + OFF]),
+    vKnob(V176, Hz('lmf_hz', 150, 2000), 50, 330 - OFF, false, 'yellow', [[0, '150'], [0.5, '600'], [1, '2k']], 9),
+    vKnob(V176, dB('lmf_gain_db', 14), 126, 330 + OFF, false, 'yellow', GAIN14, 11),
     vKnob(V176, { key: 'lmf_q', label: 'Q', min: 0.5, max: 3, step: 0.05 }, 88, 395, false, 'black', Q5, 6),
     vText(V176, 88, 430, 'Q', 10),
     vText(V176, 88, 445, 'LF', 12),
-    vKnob(V176, Hz('lf_hz', 30, 400), 50, 480, false, 'green', [[0, '30'], [0.5, '120'], [1, '400']], 9),
-    vKnob(V176, dB('lf_gain_db', 14), 126, 480, false, 'green', GAIN14, 11),
+    ...vElbow(V176, [50, 480 - OFF], [126, 480 + OFF]),
+    vKnob(V176, Hz('lf_hz', 30, 400), 50, 480 - OFF, false, 'green', [[0, '30'], [0.5, '120'], [1, '400']], 9),
+    vKnob(V176, dB('lf_gain_db', 14), 126, 480 + OFF, false, 'green', GAIN14, 11),
     vText(V176, 88, 557, 'EQ IN', 11),
     vPush(V176, 'eq_in', 'EQ IN', 88, 584, true, 'red'),
   ],
