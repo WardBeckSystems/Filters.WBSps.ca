@@ -48,18 +48,17 @@ const M464_PANEL: Panel = {
  * line across to its lamp, at the M464's places across the panel (a fifth and three fifths of its width), low on
  * the panel, just above the module's name ("make them lower").
  */
-/** The IN key and its lamp on a wire, its words on the wire between them: the first above, the second below (user,
- *  2026-12-04: "the eq in text can go on the line … like the HF LF … to show the EQ is on"). Every filter's row sits
- *  at the same height of its module (IN_AT of the way down), so they line up across the rack. */
+/** The IN key and its lamp on a wire; left of the key "EQ" set letter over letter, as the M464 has HF / LF (user,
+ *  2026-12-05: "the L on top of the F is how the E and Q should be on all the modules, no IN"). The key sits where
+ *  the M464's do (11.5 mm in) so the letters fit beside it. Every filter's row sits at the same height of its module
+ *  (IN_AT of the way down), so they line up across the rack. */
 const IN_AT = 0.962;
 const inY = (p: { top: number; bottom: number }) => +(p.top - IN_AT * (p.top - p.bottom)).toFixed(2);
-const words = (x: number, y: number, [up, down]: [string, string]): PanelItem[] => [
-  { kind: 'text', at: [x, y + 3.3], s: up, size: 2.3 }, { kind: 'text', at: [x, y - 3.3], s: down, size: 2.3 },
-];
-const inRow = (w: number, y: number, key: string, label: string, key_: 'red' | 'white' = 'red', lamp: 'red' | 'amber' = 'red', say: [string, string] = ['EQ', 'IN']): PanelItem[] => {
-  const a = +(w * 0.215).toFixed(2), b = +(w * 0.597).toFixed(2);
+const eq = (keyX: number, y: number): PanelItem => ({ kind: 'text', at: [+(keyX - 7.5).toFixed(2), y], s: 'EQ', size: 2.5, down: true });
+const inRow = (w: number, y: number, key: string, label: string, key_: 'red' | 'white' = 'red', lamp: 'red' | 'amber' = 'red'): PanelItem[] => {
+  const a = 11.5, b = +(w * 0.597).toFixed(2);
   return [
-    ...words(+((a + b) / 2).toFixed(2), y, say),
+    eq(a, y),
     { kind: 'wire', from: [a, y], to: [b, y] },
     { kind: 'push', key, label, at: [a, y], d: 8.4, colour: key_ },
     { kind: 'led', label, at: [b, y], colour: lamp, when: [key] },
@@ -77,7 +76,7 @@ const M404_PANEL: Panel = {
       fmt: (v) => ['HI', 'BOTH', 'LO'][Math.round(v)] ?? '', scale: [[0, 'HI'], [1, 'BOTH'], [2, 'LO']] },
     cut('lf', 'LF CUT', ['OFF', '.7', '1', '1.5', '2.5', '5', '10', '20', '30', '40', '50'], [20, 53.6], 13, 'black'),
     { kind: 'text', at: [20, 40.5], s: 'LF CUT ×100', size: 2.4 },
-    ...inRow(40.13, inY({ top: 152, bottom: 14 }), 'eq_on', 'EQUALIZER ON', 'white', 'amber', ['EQ', 'ON']),
+    ...inRow(40.13, inY({ top: 152, bottom: 14 }), 'eq_on', 'EQUALIZER ON', 'white', 'amber'),
   ],
 };
 
@@ -152,7 +151,7 @@ const M462_PANEL: Panel = {
     vText(V462, ...m(200, 135), 'LF', 13),
     vKnob(V462, Hz('lf_hz', 25, 400), ...m(238, 45), false, 'green', [[0, '25'], [0.25, '40'], [0.6, '140'], [0.8, '200'], [1, '400']], 6),
     // EQ IN (red) and its lamp
-    ...words(+(((45 + 116) / 2) * V462.k).toFixed(2), vAt(V462, ...m(62, 45))[1], ['EQ', 'IN']),
+    eq(...vAt(V462, ...m(62, 45))),
     vPush(V462, 'eq_in', 'EQ IN', ...m(62, 45), true, 'red'),
     { kind: 'led', label: 'EQ IN', at: vAt(V462, ...m(62, 116)), colour: 'red', when: ['eq_in'] },
   ],
