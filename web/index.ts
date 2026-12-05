@@ -98,9 +98,11 @@ const vWire = (v: Vst, a: [number, number], b: [number, number]): PanelItem => (
 /**
  * A band's frequency control wired to its gain knob as on the M462 (user, 2026-12-04: "I want the line from knob to
  * knob … and the offset by 90 degrees"; "nice similar looking elbows"): the frequency DROP above its gain, the line
- * across from it, then 90° down into the gain knob at its 0. Every elbow the same.
+ * across from it, then 90° down into the gain knob at its 0. Every elbow the same, and square: it falls as far as it
+ * runs across, frequency (50) to gain (126) (user, 2026-12-04: "the 462 lines are the right proportions the rise =
+ * run … do that for the others").
  */
-const DROP = 50;
+const DROP = 126 - 50;
 const vElbow = (v: Vst, from: [number, number], gain: [number, number]): PanelItem[] => [
   vWire(v, from, [gain[0], from[1]]), vWire(v, [gain[0], from[1]], gain),
 ];
@@ -149,7 +151,7 @@ const M462_PANEL: Panel = {
 };
 
 /** The M462A (editor.rs, 176 × 770 from the photo): HF red, MID yellow, LF green, OPAMP SAT, EQ IN at the foot. */
-const [A_HF, A_MID, A_LF] = gains(105, 135, 3);
+const [A_HF, A_MID, A_LF] = gains(131, 135, 3);
 const M462A_PANEL: Panel = {
   w: +(176 * V176.k).toFixed(2), top: 172, bottom: 35,
   items: [
@@ -208,7 +210,7 @@ const B_BANDS: Band[] = [
 const M462B_PANEL: Panel = {
   w: +(176 * V176.k).toFixed(2), top: 172, bottom: 18,
   items: [
-    ...gains(112, 144, 4).flatMap((g, i) => band(B_BANDS[i], g)),
+    ...gains(130, 144, 4).flatMap((g, i) => band(B_BANDS[i], g)),
     vText(V176, 88, 618, 'EQ IN', 11),
     ...inRow(+(176 * V176.k).toFixed(2), vAt(V176, 0, 645)[1], 'eq_in', 'EQ IN'),
   ],
