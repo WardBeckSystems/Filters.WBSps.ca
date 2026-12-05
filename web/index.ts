@@ -123,33 +123,45 @@ const GAIN14: [number, string][] = [[0, '-14'], [0.25, '-7'], [0.5, '0'], [0.75,
 const dB = (key: string, max: number): Range => ({ key, label: 'dB', min: -max, max, step: 0.5, unit: 'dB' });
 const Hz = (key: string, min: number, max: number): Range => ({ key, label: 'Hz', min, max, log: true, unit: 'Hz' });
 
-/** The M462 (editor.rs: x along the module from the thumb screw, y across): down = 702 − x, across = y. */
+/**
+ * The HF and LF gains on one horizon across the M462, M462A and M462B (user, 2026-12-05: "the gain of the Low needs
+ * to be on the same horizon"; "ditto high freq"): each a set fraction of the way down its module, as the IN row is,
+ * so they line up across the rack whatever the panel's window. The middle gains evenly between.
+ */
+const HF_AT = 0.2, LF_AT = 0.82;
+/** a fraction of the way down a panel → the plugin's down units */
+const downAt = (v: Vst, p: { top: number; bottom: number }, f: number) => +(v.len - (p.top - f * (p.top - p.bottom)) / v.k).toFixed(1);
+
+/** The M462 (editor.rs: x along the module from the thumb screw, y across): down = 702 − x, across = y. Each band
+ *  its gain on the horizon, its frequency F_UP above, the BELL / HI Q key beside the gain. */
 const m = (x: number, y: number): [number, number] => [y, 702 - x];
+const M462_WIN = { top: 172, bottom: 10 };
+const F_UP = 80;
+const [G_HF, G_MF, G_LF] = gains(702 - downAt(V462, M462_WIN, HF_AT), -(downAt(V462, M462_WIN, LF_AT) - downAt(V462, M462_WIN, HF_AT)) / 2, 3);
+const m462wire = (g: number): PanelItem[] => [vWire(V462, m(g + 35, 112), m(g + F_UP, 112)), vWire(V462, m(g + F_UP, 112), m(g + F_UP, 65))];
 const M462_PANEL: Panel = {
-  w: +(159 * V462.k).toFixed(2), top: 172, bottom: 10,
+  w: +(159 * V462.k).toFixed(2), ...M462_WIN,
   items: [
     vWire(V462, m(62, 62), m(62, 105)),
-    vWire(V462, m(175, 112), m(238, 112)), vWire(V462, m(238, 112), m(238, 65)),
-    vWire(V462, m(365, 112), m(424, 112)), vWire(V462, m(424, 112), m(424, 65)),
-    vWire(V462, m(555, 112), m(616, 112)), vWire(V462, m(616, 112), m(616, 65)),
+    ...m462wire(G_HF), ...m462wire(G_MF), ...m462wire(G_LF),
     // HF (red): BELL, gain, frequency
-    vText(V462, ...m(542, 45), 'BELL', 8.5),
-    vPush(V462, 'hf_bell', 'HF BELL', ...m(520, 45), false, 'white'),
-    vKnob(V462, dB('hf_gain_db', 15), ...m(520, 112), true, 'red', GAIN15, 11),
-    vText(V462, ...m(580, 135), 'HF', 13),
-    vKnob(V462, Hz('hf_hz', 1600, 24000), ...m(616, 45), false, 'red', [[0, '1.6'], [0.3, '4'], [0.6, '10'], [1, '24']], 8),
+    vText(V462, ...m(G_HF + 22, 45), 'BELL', 8.5),
+    vPush(V462, 'hf_bell', 'HF BELL', ...m(G_HF, 45), false, 'white'),
+    vKnob(V462, dB('hf_gain_db', 15), ...m(G_HF, 112), true, 'red', GAIN15, 11),
+    vText(V462, ...m(G_HF + 60, 135), 'HF', 13),
+    vKnob(V462, Hz('hf_hz', 1600, 24000), ...m(G_HF + F_UP, 45), false, 'red', [[0, '1.6'], [0.3, '4'], [0.6, '10'], [1, '24']], 8),
     // MF (yellow): HI Q, gain, frequency
-    vText(V462, ...m(315, 19), 'H', 11), vText(V462, ...m(315, 72), 'L', 11), vText(V462, ...m(352, 45), 'Q', 12),
-    vPush(V462, 'mf_q_high', 'MF HI Q', ...m(332, 45), false, 'white'),
-    vKnob(V462, dB('mf_gain_db', 15), ...m(332, 112), true, 'yellow', GAIN15, 11),
-    vText(V462, ...m(388, 135), 'MF', 13),
-    vKnob(V462, Hz('mf_hz', 400, 5400), ...m(424, 45), false, 'yellow', [[0, '.4'], [0.35, '1.2'], [0.7, '3'], [1, '5.4']], 8),
+    vText(V462, ...m(G_MF - 17, 19), 'H', 11), vText(V462, ...m(G_MF - 17, 72), 'L', 11), vText(V462, ...m(G_MF + 20, 45), 'Q', 12),
+    vPush(V462, 'mf_q_high', 'MF HI Q', ...m(G_MF, 45), false, 'white'),
+    vKnob(V462, dB('mf_gain_db', 15), ...m(G_MF, 112), true, 'yellow', GAIN15, 11),
+    vText(V462, ...m(G_MF + 56, 135), 'MF', 13),
+    vKnob(V462, Hz('mf_hz', 400, 5400), ...m(G_MF + F_UP, 45), false, 'yellow', [[0, '.4'], [0.35, '1.2'], [0.7, '3'], [1, '5.4']], 8),
     // LF (green): BELL, gain, frequency
-    vText(V462, ...m(165, 45), 'BELL', 8.5),
-    vPush(V462, 'lf_bell', 'LF BELL', ...m(143, 45), false, 'white'),
-    vKnob(V462, dB('lf_gain_db', 15), ...m(143, 112), true, 'green', GAIN15, 11),
-    vText(V462, ...m(200, 135), 'LF', 13),
-    vKnob(V462, Hz('lf_hz', 25, 400), ...m(238, 45), false, 'green', [[0, '25'], [0.25, '40'], [0.6, '140'], [0.8, '200'], [1, '400']], 6),
+    vText(V462, ...m(G_LF + 22, 45), 'BELL', 8.5),
+    vPush(V462, 'lf_bell', 'LF BELL', ...m(G_LF, 45), false, 'white'),
+    vKnob(V462, dB('lf_gain_db', 15), ...m(G_LF, 112), true, 'green', GAIN15, 11),
+    vText(V462, ...m(G_LF + 57, 135), 'LF', 13),
+    vKnob(V462, Hz('lf_hz', 25, 400), ...m(G_LF + F_UP, 45), false, 'green', [[0, '25'], [0.25, '40'], [0.6, '140'], [0.8, '200'], [1, '400']], 6),
     // EQ IN (red) and its lamp
     eq(...vAt(V462, ...m(62, 45))),
     vPush(V462, 'eq_in', 'EQ IN', ...m(62, 45), true, 'red'),
@@ -158,9 +170,10 @@ const M462_PANEL: Panel = {
 };
 
 /** The M462A (editor.rs, 176 × 770 from the photo): HF red, MID yellow, LF green, OPAMP SAT, EQ IN at the foot. */
-const [A_HF, A_MID, A_LF] = gains(131, 135, 3);
+const A_WIN = { top: 172, bottom: 35 };
+const A_HF = downAt(V176, A_WIN, HF_AT), A_LF = downAt(V176, A_WIN, LF_AT), A_MID = (A_HF + A_LF) / 2;
 const M462A_PANEL: Panel = {
-  w: +(176 * V176.k).toFixed(2), top: 172, bottom: 35,
+  w: +(176 * V176.k).toFixed(2), ...A_WIN,
   items: [
     // the gain (up and down) on the right, as on the M462 and M462B; the shape keys and the Qs on the left, the
     // filter's side (user, 2026-12-04)
@@ -184,8 +197,9 @@ const M462A_PANEL: Panel = {
     vText(V176, 50, A_LF - DROP - 21, '50 / 150', 8.5),
     vPush(V176, 'lf_shelf', 'LF SHELF', 50, A_LF - DROP + 62, false, 'white'),
     vText(V176, 50, A_LF - DROP + 83, 'LF SHELF', 8.5),
-    vKnob(V176, { key: 'drive_pct', label: 'OPAMP SAT', min: 0, max: 100, step: 1, unit: '%' }, 88, 480, false, 'white', [[0, '0'], [0.5, '50'], [1, '100']], 6),
-    vText(V176, 88, 516, 'OPAMP SAT', 8.5),
+    // OPAMP SAT left of the HF gain, under the HF key: the LF on its horizon took its place at the foot
+    vKnob(V176, { key: 'drive_pct', label: 'OPAMP SAT', min: 0, max: 100, step: 1, unit: '%' }, 50, A_HF + 14, false, 'white', [[0, '0'], [0.5, '50'], [1, '100']], 6),
+    vText(V176, 50, A_HF + 64, 'OPAMP SAT', 8.5),
     ...inRow(+(176 * V176.k).toFixed(2), inY({ top: 172, bottom: 35 }), 'eq_in', 'EQ IN'),
   ],
 };
@@ -195,14 +209,14 @@ const Q5: [number, string][] = [[0, '.5'], [1, '3']];
 type Band = { name: string; key: string; cap: PanelKnob['cap']; hz: [number, number]; scale: [number, string][]; q?: boolean };
 /** the M462B's Q under its frequency: further down than the M462A's, the panel has the room (user, 2026-12-04: "fan
  *  this downwards ... use the space") */
-const B_Q_UNDER = 62;
+const B_Q_UNDER = 57;
 const band = (b: Band, g: number): PanelItem[] => [
   vText(V176, 100, g - DROP - 12, b.name, 12),
   ...vElbow(V176, [50, g - DROP], [126, g]),
   ...(b.q ? [
     vWire(V176, [50, g - DROP], [50, g - DROP + B_Q_UNDER]),
     vKnob(V176, { key: `${b.key}_q`, label: 'Q', min: 0.5, max: 3, step: 0.05 }, 50, g - DROP + B_Q_UNDER, false, 'black', Q5, 6),
-    vText(V176, 50, g - DROP + B_Q_UNDER + 32, 'Q', 10),
+    vText(V176, 50, g - DROP + B_Q_UNDER + 25, 'Q', 10),
   ] : []),
   vKnob(V176, Hz(`${b.key}_hz`, ...b.hz), 50, g - DROP, false, b.cap, b.scale, 9),
   vKnob(V176, dB(`${b.key}_gain_db`, 14), 126, g, false, b.cap, GAIN14, 11),
@@ -213,10 +227,12 @@ const B_BANDS: Band[] = [
   { name: 'LMF', key: 'lmf', cap: 'yellow', hz: [150, 2000], scale: [[0, '150'], [0.5, '600'], [1, '2k']], q: true },
   { name: 'LF', key: 'lf', cap: 'green', hz: [30, 400], scale: [[0, '30'], [0.5, '120'], [1, '400']] },
 ];
+const B_WIN = { top: 172, bottom: 18 };
+const B_HF = downAt(V176, B_WIN, HF_AT), B_LF = downAt(V176, B_WIN, LF_AT);
 const M462B_PANEL: Panel = {
-  w: +(176 * V176.k).toFixed(2), top: 172, bottom: 18,
+  w: +(176 * V176.k).toFixed(2), ...B_WIN,
   items: [
-    ...gains(130, 144, 4).flatMap((g, i) => band(B_BANDS[i], g)),
+    ...gains(B_HF, (B_LF - B_HF) / 3, 4).flatMap((g, i) => band(B_BANDS[i], g)),
     ...inRow(+(176 * V176.k).toFixed(2), inY({ top: 172, bottom: 18 }), 'eq_in', 'EQ IN'),
   ],
 };
