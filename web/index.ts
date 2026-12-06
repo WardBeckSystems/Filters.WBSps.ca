@@ -8,7 +8,7 @@
  *   M404   Hi-Lo Pass Equalizer (1968): HI / BOTH / LO, LF and HF CUT with OFF
  *   M462   Equalizer (1974): LF / MF / HF, shelf or bell, HI Q
  *   M462A  Equalizer Module (1976): LF 50 / 150, swept MID with Q, HF 10k, DRIVE
- *   M462B  Parametric EQ (1974): LF, LMF and HMF with Q, HF
+ *   M462B  Parametric EQ (1974): LF, LMF and HMF with Q, HF (drawn in M462B.ts; not in the racks since 2026-12-06)
  */
 
 import { InsertRack, type InsertFace } from '../../src/modules/insert-rack';
@@ -16,12 +16,12 @@ import { M464 } from './M464';
 import { M404 } from './M404';
 import { M462 } from './M462';
 import { M462A } from './M462A';
-import { M462B } from './M462B';
 
-const ONE_OF_EACH: InsertFace[] = [M464, M404, M462, M462A, M462B];
-
-/** Two of each, a rack of ten (user, 2026-12-03): M464 … M462B, then M464.2 … M462B.2 */
-export const FILTER_FACES: InsertFace[] = [1, 2].flatMap((n) => ONE_OF_EACH.map((f) => (n === 1 ? f : { ...f, id: `${f.id}.${n}` })));
+/** Two racks of eight, each four of the same filter + EQ pair (user, 2026-12-06: "the filters needs 2 each with 4 same eq
+ * and filters"): M464 M462, M464.2 M462.2 … then M404 M462A, M404.2 M462A.2 … (M462B rests) */
+const pairs = (a: InsertFace, b: InsertFace, first: boolean): InsertFace[] =>
+  [1, 2, 3, 4].flatMap((n) => [a, b].map((f, i) => ({ ...f, id: n === 1 ? f.id : `${f.id}.${n}`, rackBreak: !first && n === 1 && i === 0 })));
+export const FILTER_FACES: InsertFace[] = [...pairs(M464, M462, true), ...pairs(M404, M462A, false)];
 
 export class FiltersView {
   constructor(private el: HTMLElement) {}
