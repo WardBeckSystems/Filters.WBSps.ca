@@ -1,0 +1,65 @@
+/*! Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved. */
+/** The FILTERS rack's M462 Equalizer (1974|7): LF / MF / HF, shelf or bell, HI Q. */
+
+import type { InsertFace, Panel, PanelItem } from '../../src/modules/insert-rack';
+import { eq, V462, vAt, vKnob, vPush, vText, vWire, gains, dB, Hz, HF_AT, LF_AT, downAt } from './kit';
+
+const GAIN15: [number, string][] = [[0, '15'], [0.1667, '10'], [0.333, '5'], [0.5, '0'], [0.667, '5'], [0.833, '10'], [1, '15']];
+
+/** The M462 (editor.rs: x along the module from the thumb screw, y across): down = 702 − x, across = y. Each band
+ *  its gain on the horizon, its frequency F_UP above, the BELL / HI Q key beside the gain. */
+const m = (x: number, y: number): [number, number] => [y, 702 - x];
+const M462_WIN = { top: 172, bottom: 10 };
+const F_UP = 80;
+const [G_HF, G_MF, G_LF] = gains(702 - downAt(V462, M462_WIN, HF_AT), -(downAt(V462, M462_WIN, LF_AT) - downAt(V462, M462_WIN, HF_AT)) / 2, 3);
+const m462wire = (g: number): PanelItem[] => [vWire(V462, m(g + 35, 112), m(g + F_UP, 112)), vWire(V462, m(g + F_UP, 112), m(g + F_UP, 65))];
+const M462_PANEL: Panel = {
+  w: +(159 * V462.k).toFixed(2), ...M462_WIN,
+  items: [
+    vWire(V462, m(62, 62), m(62, 105)),
+    ...m462wire(G_HF), ...m462wire(G_MF), ...m462wire(G_LF),
+    // HF (red): BELL, gain, frequency
+    vText(V462, ...m(G_HF + 22, 45), 'BELL', 8.5),
+    vPush(V462, 'hf_bell', 'HF BELL', ...m(G_HF, 45), false, 'white'),
+    vKnob(V462, dB('hf_gain_db', 15), ...m(G_HF, 112), true, 'red', GAIN15, 11),
+    vText(V462, ...m(G_HF + 60, 135), 'HF', 13),
+    vKnob(V462, Hz('hf_hz', 1600, 24000), ...m(G_HF + F_UP, 45), false, 'red', [[0, '1.6'], [0.3, '4'], [0.6, '10'], [1, '24']], 8),
+    // MF (yellow): HI Q, gain, frequency
+    vText(V462, ...m(G_MF - 17, 19), 'H', 11), vText(V462, ...m(G_MF - 17, 72), 'L', 11), vText(V462, ...m(G_MF + 20, 45), 'Q', 12),
+    vPush(V462, 'mf_q_high', 'MF HI Q', ...m(G_MF, 45), false, 'white'),
+    vKnob(V462, dB('mf_gain_db', 15), ...m(G_MF, 112), true, 'yellow', GAIN15, 11),
+    vText(V462, ...m(G_MF + 56, 135), 'MF', 13),
+    vKnob(V462, Hz('mf_hz', 400, 5400), ...m(G_MF + F_UP, 45), false, 'yellow', [[0, '.4'], [0.35, '1.2'], [0.7, '3'], [1, '5.4']], 8),
+    // LF (green): BELL, gain, frequency
+    vText(V462, ...m(G_LF + 22, 45), 'BELL', 8.5),
+    vPush(V462, 'lf_bell', 'LF BELL', ...m(G_LF, 45), false, 'white'),
+    vKnob(V462, dB('lf_gain_db', 15), ...m(G_LF, 112), true, 'green', GAIN15, 11),
+    vText(V462, ...m(G_LF + 57, 135), 'LF', 13),
+    vKnob(V462, Hz('lf_hz', 25, 400), ...m(G_LF + F_UP, 45), false, 'green', [[0, '25'], [0.25, '40'], [0.6, '140'], [0.8, '200'], [1, '400']], 6),
+    // EQ IN (red) and its lamp
+    eq(...vAt(V462, ...m(62, 45))),
+    vPush(V462, 'eq_in', 'EQ IN', ...m(62, 45), true, 'red'),
+    { kind: 'led', label: 'EQ IN', at: vAt(V462, ...m(62, 116)), colour: 'red', when: ['eq_in'] },
+  ],
+};
+
+export const M462: InsertFace = {
+  id: 'M462', label: 'Equalizer', inKey: 'eq_in', panel: M462_PANEL,
+  groups: [
+    { title: 'LF', ctls: [
+      { kind: 'key', key: 'lf_bell', label: 'BELL' },
+      { kind: 'knob', key: 'lf_hz', cap: 'green', ticks: 6, label: 'Hz', min: 25, max: 400, log: true, unit: 'Hz' },
+      { kind: 'knob', key: 'lf_gain_db', cap: 'green', label: 'dB', min: -15, max: 15, step: 0.5, unit: 'dB' },
+    ] },
+    { title: 'MF', ctls: [
+      { kind: 'key', key: 'mf_q_high', label: 'HI Q' },
+      { kind: 'knob', key: 'mf_hz', cap: 'yellow', ticks: 8, label: 'Hz', min: 400, max: 5400, log: true, unit: 'Hz' },
+      { kind: 'knob', key: 'mf_gain_db', cap: 'yellow', label: 'dB', min: -15, max: 15, step: 0.5, unit: 'dB' },
+    ] },
+    { title: 'HF', ctls: [
+      { kind: 'key', key: 'hf_bell', label: 'BELL' },
+      { kind: 'knob', key: 'hf_hz', cap: 'red', ticks: 8, label: 'Hz', min: 1600, max: 24000, log: true, unit: 'Hz' },
+      { kind: 'knob', key: 'hf_gain_db', cap: 'red', label: 'dB', min: -15, max: 15, step: 0.5, unit: 'dB' },
+    ] },
+  ],
+};

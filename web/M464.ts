@@ -1,0 +1,41 @@
+/*! Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved. */
+/** The FILTERS rack's M464 High Pass Low Pass Filter (1976|9): LF CUT and HF CUT, eleven positions each, 18 dB/oct. */
+
+import type { InsertFace, Panel } from '../../src/modules/insert-rack';
+import { hzs, cut } from './kit';
+
+/**
+ * The M464 and M404 as their repos draw them: the holes from MECHANICAL/<M>.model.json (mm, x across from the left
+ * edge, y up from the bottom), the legends from the front-panel drawings, the caps from PHOTOS/.
+ */
+const M464_PANEL: Panel = {
+  w: 53.54, top: 178, bottom: 30,
+  items: [
+    cut('hf', 'HF CUT', ['500', '1k', '2k', '3k', '4k', '5k', '6k', '8k', '10k', '12k', '15k'], [21.31, 154.37], 12, 'red'),
+    { kind: 'text', at: [21.31, 142.6], s: 'Hz', size: 2.3 },
+    { kind: 'wire', from: [11.5, 125.98], to: [31.81, 125.98] },
+    { kind: 'push', key: 'hf_in', label: 'HF CUT in', at: [11.5, 125.98], d: 8.4, colour: 'black' },
+    { kind: 'text', at: [4, 125.98], s: 'HF', size: 2.5, down: true },
+    { kind: 'led', label: 'HF CUT in', at: [31.81, 125.98], colour: 'red', when: ['hf_in'] },
+    cut('lf', 'LF CUT', ['27', '45', '70', '100', '150', '220', '330', '500', '1k', '2k', '4k'], [21.23, 68.75], 12, 'green'),
+    { kind: 'text', at: [21.23, 57], s: 'Hz', size: 2.3 },
+    { kind: 'wire', from: [11.5, 35.5], to: [31.96, 35.5] },
+    { kind: 'push', key: 'lf_in', label: 'LF CUT in', at: [11.5, 35.5], d: 8.4, colour: 'red' },
+    { kind: 'text', at: [4, 35.5], s: 'LF', size: 2.5, down: true },
+    { kind: 'led', label: 'LF CUT in', at: [31.96, 35.5], colour: 'red', when: ['lf_in'] },
+  ],
+};
+
+export const M464: InsertFace = {
+  id: 'M464', label: 'HP / LP Filter', panel: M464_PANEL,
+  groups: [
+    { title: 'LF CUT', ctls: [
+      { kind: 'key', key: 'lf_in', label: 'LF', title: 'LF CUT in' },
+      { kind: 'steps', key: 'lf', label: 'LF Hz', legends: hzs([27, 45, 70, 100, 150, 220, 330, 500, 1000, 2000, 4000]) },
+    ] },
+    { title: 'HF CUT', ctls: [
+      { kind: 'key', key: 'hf_in', label: 'HF', title: 'HF CUT in' },
+      { kind: 'steps', key: 'hf', label: 'HF Hz', legends: hzs([500, 1000, 2000, 3000, 4000, 5000, 6000, 8000, 10000, 12000, 15000]) },
+    ] },
+  ],
+};

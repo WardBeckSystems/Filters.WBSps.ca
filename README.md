@@ -28,7 +28,7 @@ the module moves to the rack's first place and its deep settings fill the rest, 
 `web-dsp`), SETTINGS (every control, its exact value on a red dot-matrix screen), OUT VU. Hold it again, CLOSE or
 Escape: back to the rack.
 
-`web/index.ts` describes the faces (`InsertFace`); the XTM's `src/modules/insert-rack.ts` draws and drives them,
+One file per module describes its face (`InsertFace`): `web/M464.ts`, `M404.ts`, `M462.ts`, `M462A.ts`, `M462B.ts`; the panel parts they share in `web/kit.ts`, the rack of ten in `web/index.ts`; the XTM's `src/modules/insert-rack.ts` draws and drives them,
 `src/modules/deep-panel.ts` the deep settings.
 
 Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
