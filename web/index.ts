@@ -8,7 +8,8 @@
  *   M404   Hi-Lo Pass Equalizer (1968): HI / BOTH / LO, LF and HF CUT with OFF
  *   M462   Equalizer (1974): LF / MF / HF, shelf or bell, HI Q
  *   M462A  Equalizer Module (1976): LF 50 / 150, swept MID with Q, HF 10k, DRIVE
- *   M462B  Parametric EQ (1974): LF, LMF and HMF with Q, HF (drawn in M462B.ts; not in the racks since 2026-12-06)
+ *   M462B  Parametric EQ (1974): LF, LMF and HMF with Q, HF
+ *   M402B  Effects Equalizer (1970): HF, PRES on five frequencies, LF on four or OFF, LF CUT
  */
 
 import { InsertRack, type InsertFace } from '../../src/modules/insert-rack';
@@ -16,12 +17,20 @@ import { M464 } from './M464';
 import { M404 } from './M404';
 import { M462 } from './M462';
 import { M462A } from './M462A';
+import { M462B } from './M462B';
+import { M402B } from './M402B';
 
-/** Two racks of eight, each four of the same filter + EQ pair (user, 2026-12-06: "the filters needs 2 each with 4 same eq
- * and filters"): M464 M462, M464.2 M462.2 … then M404 M462A, M404.2 M462A.2 … (M462B rests) */
-const pairs = (a: InsertFace, b: InsertFace, first: boolean): InsertFace[] =>
-  [1, 2, 3, 4].flatMap((n) => [a, b].map((f, i) => ({ ...f, id: n === 1 ? f.id : `${f.id}.${n}`, rackBreak: !first && n === 1 && i === 0 })));
-export const FILTER_FACES: InsertFace[] = [...pairs(M464, M462, true), ...pairs(M404, M462A, false)];
+/** Racks of eight, each four of the same filter + EQ pair (user, 2026-12-06: "the filters needs 2 each with 4 same eq
+ * and filters"): M464 M462, M464.2 M462.2 … then M404 M462A, M404.2 M462A.2 … and two M462B to fill it (user,
+ * 2026-12-06: "make 2 of these M462B"). A third rack for the
+ * M402B (user, 2026-12-06: "new filter based on the M402B"), with the M404 as the plug-connection sheet 402-02-011
+ * pairs the M402 family with the M404: M404.5 M402B, M404.6 M402B.2 … */
+const pairs = (a: InsertFace, b: InsertFace, first: boolean, from = [1, 1]): InsertFace[] =>
+  [0, 1, 2, 3].flatMap((n) => [a, b].map((f, i) => {
+    const k = from[i] + n;
+    return { ...f, id: k === 1 ? f.id : `${f.id}.${k}`, rackBreak: !first && n === 0 && i === 0 };
+  }));
+export const FILTER_FACES: InsertFace[] = [...pairs(M464, M462, true), ...pairs(M404, M462A, false), M462B, { ...M462B, id: 'M462B.2' }, ...pairs(M404, M402B, false, [5, 1])];
 
 export class FiltersView {
   constructor(private el: HTMLElement) {}
