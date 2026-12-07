@@ -1,4 +1,4 @@
-/*! Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved. */
+/*! Copyright (c) 2016 Tony Kuzub. All rights reserved. Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). Distribution and reuse, in part or in any form, is strictly frowned upon; usage and permissions: 1@like.audio */
 /** The FILTERS rack's M462A Equalizer Module (1976|9): LF 50 / 150, swept MID with Q, HF 10k, DRIVE. */
 
 import type { InsertFace, Panel } from '../../src/modules/insert-rack';
