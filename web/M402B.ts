@@ -2,34 +2,49 @@
 /**
  * The FILTERS rack's M402B Effects Equalizer (1970|3): HF, PRES on five frequencies, LF on four or OFF, LF CUT.
  * The DSP is the module repo's own (MODULES.FILTERS.M402B-Effects-Equalizer/SOFTWARE/plugin, the crate of its VST3 /
- * CLAP); the face follows its plugin editor (editor.rs) as the M462 family's do: each band's frequency bar knob
- * (on the module the outer ring of the concentric switch) wired to its gain switch, legends as the layout drawing
- * B 402-04-005 prints them ("+ 0 −": boost to the left of 0, cut to the right), LF CUT's key and lamp at the foot.
+ * CLAP). The face after the 400-series style guide (user, 2026-12-07): PRES and LF each a concentric switch, the
+ * frequency the winged outer ring (its legends small round the bottom arc), the gain the small knob on it; HF the
+ * gain alone, non-winged. The gain dial as the layout drawing B 402-04-005 prints it: 0 at the bottom, "+ 0 −"
+ * (boost up the left, cut up the right), the band's name over the top. LF CUT's key and lamp at the foot.
  */
 
 import type { InsertFace, Panel, PanelItem, PanelKnob } from '../../src/modules/insert-rack';
-import { inY, vKnob, vText, DROP, vElbow, gains, HF_AT, LF_AT, downAt, V176, type Range } from './kit';
+import { inY, vAt, vText, gains, HF_AT, LF_AT, downAt, V176 } from './kit';
 
 const HF_LF = ['10', '8', '6', '4', '2', '0', '3', '6', '9', '12', '15'];
 const PRES = ['10', '8', '6', '4', '2', '0', '2', '4', '6', '8', '10'];
 const PRES_F = ['5k', '3.4', '2.5', '1.4', '.7'];
 const LF_F = ['250', '150', '100', '70', 'OFF'];
 
-/** a switch over positions 0 … n − 1, its legends evenly over the travel */
-const sw = (key: string, label: string, legends: string[]): Range & { fmt: (v: number) => string } =>
-  ({ key, label, min: 0, max: legends.length - 1, step: 1, fmt: (v: number) => legends[Math.round(v)] ?? '' });
-const at = (legends: string[]): [number, string][] => legends.map((l, i) => [i / (legends.length - 1), l]);
-const knob = (r: ReturnType<typeof sw>, legends: string[], across: number, down: number, cap: PanelKnob['cap']): PanelKnob =>
-  ({ ...vKnob(V176, r, across, down, false, cap, at(legends), legends.length), fmt: r.fmt });
+/** a switch over its legends, evenly over `arc` */
+const sw = (key: string, label: string, legends: string[], at: [number, number], d: number, arc: [number, number], more: Partial<PanelKnob> = {}): PanelKnob => ({
+  kind: 'knob', key, label, at, d, arc, cap: 'black', min: 0, max: legends.length - 1, step: 1, ticks: legends.length,
+  scale: legends.map((l, i): [number, string] => [i, l]), fmt: (v: number) => legends[Math.round(v)] ?? '', ...more,
+});
 
 const WIN = { top: 172, bottom: 18 };
 const W = +(176 * V176.k).toFixed(2);
 const [G_HF, G_PRES, G_LF] = gains(downAt(V176, WIN, HF_AT), (downAt(V176, WIN, LF_AT) - downAt(V176, WIN, HF_AT)) / 2, 3);
-const band = (name: string, f: [string, string, string[]] | null, gain: [string, string[]], g: number): PanelItem[] => [
-  vText(V176, 100, g - DROP - 12, name, 12),
-  ...(f ? [...vElbow(V176, [50, g - DROP], [126, g]), knob(sw(f[0], f[1], f[2]), f[2], 50, g - DROP, 'black')] : []),
-  knob(sw(gain[0], 'dB', gain[1]), gain[1], 126, g, 'black'),
-];
+/** the winged ring's skirt, mm (the guide's 68 of a 200-unit knob), as big as the panel's width takes with the
+ *  face's lettering; the gain legends at 1.5 of its radius, the frequencies a line further out between them, the
+ *  non-winged HF knob 56 / 68 of it, the small knob on the ring 0.52 */
+const RING = 16, R = RING / 2, GAIN_R = +(1.5 * R).toFixed(2), FREQ_R = +(GAIN_R + 3.6).toFixed(2);
+/** gain: 10 up the left at −30°, 0 at the bottom, 15 up the right at +30°; frequency: the bottom arc, 22.5° a step */
+const GAIN_ARC: [number, number] = [-30, -330], FREQ_ARC: [number, number] = [-135, -225];
+/** "+ 0 −" either side of 0 (a third of a step) */
+const signs = (n: number): [number, string][] => [[(n - 1) / 2 - 0.36, '+'], [(n - 1) / 2 + 0.36, '−']];
+const gain = (key: string, legends: string[], at: [number, number], more: Partial<PanelKnob>): PanelKnob => {
+  const k = sw(key, 'dB', legends, at, more.onRing ? +(0.523 * RING).toFixed(2) : +(RING * 56 / 68).toFixed(2), GAIN_ARC, { scaleR: GAIN_R, ...more });
+  return { ...k, scale: [...k.scale, ...signs(legends.length)] };
+};
+const band = (name: string, f: [string, string, string[]] | null, g: [string, string[]], down: number): PanelItem[] => {
+  const at = vAt(V176, 88, down);
+  return [
+    { kind: 'text', at: [at[0], +(at[1] + FREQ_R + 0.6).toFixed(2)], s: name, size: 2.8 },
+    ...(f ? [sw(f[0], f[1], f[2], at, RING, FREQ_ARC, { wing: true, ticks: 0, scaleR: FREQ_R, small: true })] : []),
+    gain(g[0], g[1], at, { onRing: !!f }),
+  ];
+};
 /** LF CUT's row where the other filters have their IN row: "LF" letter over letter, the white key, a line, its lamp */
 const cutY = inY(WIN), cutKey = 11.5, cutLamp = +(W * 0.597).toFixed(2);
 const M402B_PANEL: Panel = {
