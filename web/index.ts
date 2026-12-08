@@ -10,6 +10,8 @@
  *   M462A  Equalizer Module (1976): LF 50 / 150, swept MID with Q, HF 10k, DRIVE
  *   M462B  Parametric EQ (1974): LF, LMF and HMF with Q, HF
  *   M402B  Effects Equalizer (1970): HF, PRES on five frequencies, LF on four or OFF, LF CUT
+ *   M466S  Noise Reduction: the M466's panel given to spectral noise reduction (REDUCTION, THLD, RLS, LEARN, ADAPT,
+ *          SMOOTH, HUM 50 / 60)
  */
 
 import { InsertRack, type InsertFace } from '../../src/modules/insert-rack';
@@ -19,6 +21,7 @@ import { M462 } from './M462';
 import { M462A } from './M462A';
 import { M462B } from './M462B';
 import { M402B } from './M402B';
+import { M466S } from './M466S';
 
 /** Racks of eight, each four of the same filter + EQ pair (user, 2026-12-06: "the filters needs 2 each with 4 same eq
  * and filters"): M464 M462, M464.2 M462.2 … then M404 M462A, M404.2 M462A.2 … and two M462B to fill it (user,
@@ -30,7 +33,10 @@ const pairs = (a: InsertFace, b: InsertFace, first: boolean, from = [1, 1]): Ins
     const k = from[i] + n;
     return { ...f, id: k === 1 ? f.id : `${f.id}.${k}`, rackBreak: !first && n === 0 && i === 0 };
   }));
-export const FILTER_FACES: InsertFace[] = [...pairs(M464, M462, true), ...pairs(M404, M462A, false), M462B, { ...M462B, id: 'M462B.2' }, ...pairs(M404, M402B, false, [5, 1])];
+/** Two M466S noise reductions close the first and the third rack, each then ten wide (user, 2026-12-07: "in the filters
+ *  I would like a M466S") */
+const nr = (k: number): InsertFace => ({ ...M466S, id: k === 1 ? 'M466S' : `M466S.${k}` });
+export const FILTER_FACES: InsertFace[] = [...pairs(M464, M462, true), nr(1), nr(2), ...pairs(M404, M462A, false), M462B, { ...M462B, id: 'M462B.2' }, ...pairs(M404, M402B, false, [5, 1]), nr(3), nr(4)];
 
 export class FiltersView {
   constructor(private el: HTMLElement) {}
