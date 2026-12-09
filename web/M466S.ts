@@ -13,10 +13,11 @@
  *   ADAPT            it follows the noise all the time (a steady fan, hiss, air)              GR / VU's place
  *   SMOOTH           less warble ("birdies"), more smear, 0 … 100 %                          DS-NG's place
  *   HUM lamp + key   notches on the mains and four harmonics; 50 / 60 Hz beside it           COMP's place
- *   INS              the module in / out
+ *   (no INS key: user, 2026-12-09 "the INS button can go away"; the module always in, sent insert: true)
  */
 
 import type { InsertFace, Panel } from '../../src/modules/insert-rack';
+import { racks } from '../../src/audio/engine/racks';
 import { across } from '../../Compressor.WBSps.ca/web/kit';
 
 const M466S_PANEL: Panel = {
@@ -32,7 +33,7 @@ const M466S_PANEL: Panel = {
     { kind: 'knob', flute: true, key: 'reduction_db', label: 'REDUCTION', at: [11.95, 165.11], d: 11, cap: 'black', min: 0, max: 40, step: 0.5, unit: 'dB',
       scale: [[0, '0'], [10, '10'], [20, '20'], [30, '30'], [40, '40']] },
     { kind: 'text', at: [12, 154.4], s: 'REDUCTION', size: 2.3 },
-    { kind: 'led', label: 'NR (reducing over 3 dB)', at: [10.94, 146.24], colour: 'red', meter: 'nr_led', when: ['nr', 'insert'] },
+    { kind: 'led', label: 'NR (reducing over 3 dB)', at: [10.94, 146.24], colour: 'red', meter: 'nr_led', when: ['nr'] },
     { kind: 'wire', from: [10.94, 146.24], to: [10.94, 133] },
     { kind: 'push', key: 'nr', label: 'NR (noise reduction in / out)', at: [10.94, 133], d: 9.2, colour: 'red' },
     { kind: 'text', at: [3, 133], s: 'NR', size: 2.3, down: true },
@@ -52,17 +53,16 @@ const M466S_PANEL: Panel = {
     { kind: 'text', at: [34, 102.4], s: 'SMOOTH' },
     // HUM: the lamp over its red key, 50 / 60 (white) beside it
     // the small square VU, the output (user, 2026-12-09: "this needs the smal square vu meter"), between ADAPT and HUM
-    { kind: 'vu', at: [22.5, 74.2], w: 30, h: 30, meter: 'vu', square: true }, // larger, a black bezel (user, 2026-12-09: "it can be larger and have a black bezel"; insert-rack.css)
-    { kind: 'led', label: 'HUM', at: [11.18, 56.82], colour: 'red', when: ['hum', 'insert'] },
+    { kind: 'vu', at: [22.5, 66.2], w: 30, h: 30, meter: 'vu', square: true }, // larger, a black bezel (user, 2026-12-09: "it can be larger and have a black bezel"; insert-rack.css)
+    { kind: 'led', label: 'HUM', at: [11.18, 40.82], colour: 'red', when: ['hum'] },
     { kind: 'wire', from: [11.18, 56.82], to: [11.18, 45] },
-    { kind: 'push', key: 'hum', label: 'HUM (notch the mains and four harmonics)', at: [11.18, 45], d: 9.2, colour: 'red' },
-    { kind: 'text', at: [3, 45], s: 'HUM', size: 2.3, down: true },
-    { kind: 'push', key: 'hum60', label: '60 Hz mains (out: 50 Hz)', at: [34, 51.93], d: 9.2, colour: 'white' },
-    { kind: 'text', at: [27.6, 44.6], s: '50', size: 2.2 },
-    { kind: 'text', at: [40.4, 44.6], s: '60', size: 2.2 },
-    { kind: 'push', key: 'insert', label: 'INS (in / out)', at: [11.33, 28.41], d: 10, colour: 'white' },
-    { kind: 'text', at: [3, 28.41], s: 'INS', size: 2.3, down: true },
+    { kind: 'push', key: 'hum', label: 'HUM (notch the mains and four harmonics)', at: [11.18, 29.0], d: 9.2, colour: 'red' },
+    { kind: 'text', at: [3, 29.0], s: 'HUM', size: 2.3, down: true },
+    { kind: 'push', key: 'hum60', label: '60 Hz mains (out: 50 Hz)', at: [34, 35.93], d: 9.2, colour: 'white' },
+    { kind: 'text', at: [27.6, 28.6], s: '50', size: 2.2 },
+    { kind: 'text', at: [40.4, 28.6], s: '60', size: 2.2 },
   ], 5),
+  // no INS key (user, 2026-12-09: "the INS button can go away", "and things move down"): the module is always in
 };
 
 /** on its face the M401 (user, 2026-12-08: "this should be called M401"), NOISE SUPPRESSOR as the WBS 401-3; olive green, black
@@ -70,5 +70,10 @@ const M466S_PANEL: Panel = {
 export const M466S: InsertFace = {
   id: 'M466S', model: 'M401', label: 'Noise Suppressor', groups: [], panel: M466S_PANEL,
   // its lamps as the DSP gives them, and the VU off the output (0 VU = −20 dBFS, as the M406M's)
-  meters: (live) => live ? { ...live.meters, vu: Math.max(-120, ...(live.out_dbfs ?? [])) + 20 } : {},
+  meters: (live) => {
+    if (!live) return {};
+    // no INS key: the module is always in (a module saved out is put back in)
+    if (live.settings.insert === false) racks.set(live.id, { insert: true });
+    return { ...live.meters, vu: Math.max(-120, ...(live.out_dbfs ?? [])) + 20 };
+  },
 };
