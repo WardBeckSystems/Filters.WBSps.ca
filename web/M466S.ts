@@ -29,17 +29,17 @@ const M466S_PANEL: Panel = {
     { kind: 'led', label: 'REDUCTION over 6 dB', at: [10.87, 181.17], colour: 'green', meter: 'led6' },
     { kind: 'text', at: [4.2, 181.17], s: '6' },
     // REDUCTION (yellow), the NR lamp over its red key, RLS (yellow)
-    { kind: 'knob', key: 'reduction_db', label: 'REDUCTION', at: [11.95, 165.11], d: 11, cap: 'yellow', min: 0, max: 40, step: 0.5, unit: 'dB',
+    { kind: 'knob', key: 'reduction_db', label: 'REDUCTION', at: [11.95, 165.11], d: 11, cap: 'black', min: 0, max: 40, step: 0.5, unit: 'dB',
       scale: [[0, '0'], [10, '10'], [20, '20'], [30, '30'], [40, '40']] },
     { kind: 'text', at: [12, 154.4], s: 'REDUCTION', size: 2.3 },
     { kind: 'led', label: 'NR (reducing over 3 dB)', at: [10.94, 146.24], colour: 'red', meter: 'nr_led', when: ['nr', 'insert'] },
     { kind: 'wire', from: [10.94, 146.24], to: [10.94, 133] },
     { kind: 'push', key: 'nr', label: 'NR (noise reduction in / out)', at: [10.94, 133], d: 9.2, colour: 'red' },
     { kind: 'text', at: [3, 133], s: 'NR', size: 2.3, down: true },
-    { kind: 'knob', key: 'rls_ms', label: 'RLS', at: [34.08, 144.69], d: 11, cap: 'yellow', min: 10, max: 1000, log: true, unit: 'ms', scale: [[10, '10ms'], [1000, '1s']] },
+    { kind: 'knob', key: 'rls_ms', label: 'RLS', at: [34.08, 144.69], d: 11, cap: 'black', min: 10, max: 1000, log: true, unit: 'ms', scale: [[10, '10ms'], [1000, '1s']] },
     { kind: 'text', at: [34, 134.4], s: 'RLS' },
     // THLD (white)
-    { kind: 'knob', key: 'thld_db', label: 'THLD', at: [33.53, 181.17], d: 11, cap: 'white', min: -10, max: 20, step: 0.5, unit: 'dB',
+    { kind: 'knob', key: 'thld_db', label: 'THLD', at: [33.53, 181.17], d: 11, cap: 'black', min: -10, max: 20, step: 0.5, unit: 'dB',
       scale: [[-10, '-10'], [0, '0'], [10, '+10'], [20, '+20']] },
     { kind: 'text', at: [34, 170.8], s: 'THLD' },
     // LEARN (black, its amber lamp), ADAPT (white), SMOOTH (the big black knob)
@@ -63,5 +63,6 @@ const M466S_PANEL: Panel = {
   ], 5),
 };
 
-/** on its face the M401 (user, 2026-12-08: "this should be called M401"); its DSP and saved settings stay the M466S */
-export const M466S: InsertFace = { id: 'M466S', model: 'M401', label: 'Noise Reduction', groups: [], panel: M466S_PANEL };
+/** on its face the M401 (user, 2026-12-08: "this should be called M401"), NOISE SUPPRESSOR as the WBS 401-3; olive green, black
+ *  fluted knobs, the red key in chrome, smoked keys (css/components/insert-rack.css, 2026-12-09); its DSP and saved settings stay the M466S */
+export const M466S: InsertFace = { id: 'M466S', model: 'M401', label: 'Noise Suppressor', groups: [], panel: M466S_PANEL };
