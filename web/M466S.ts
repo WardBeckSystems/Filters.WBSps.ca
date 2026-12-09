@@ -51,6 +51,8 @@ const M466S_PANEL: Panel = {
     { kind: 'knob', flute: true, key: 'smooth', label: 'SMOOTH', at: [33.77, 115.04], d: 15, min: 0, max: 100, step: 1, unit: '%', ticks: 11, scale: [[0, '0'], [100, '100']] },
     { kind: 'text', at: [34, 102.4], s: 'SMOOTH' },
     // HUM: the lamp over its red key, 50 / 60 (white) beside it
+    // the small square VU, the output (user, 2026-12-09: "this needs the smal square vu meter"), between ADAPT and HUM
+    { kind: 'vu', at: [22.5, 74], w: 24, h: 24, meter: 'vu', square: true },
     { kind: 'led', label: 'HUM', at: [11.18, 56.82], colour: 'red', when: ['hum', 'insert'] },
     { kind: 'wire', from: [11.18, 56.82], to: [11.18, 45] },
     { kind: 'push', key: 'hum', label: 'HUM (notch the mains and four harmonics)', at: [11.18, 45], d: 9.2, colour: 'red' },
@@ -65,4 +67,8 @@ const M466S_PANEL: Panel = {
 
 /** on its face the M401 (user, 2026-12-08: "this should be called M401"), NOISE SUPPRESSOR as the WBS 401-3; olive green, black
  *  fluted knobs, the red key in chrome, smoked keys (css/components/insert-rack.css, 2026-12-09); its DSP and saved settings stay the M466S */
-export const M466S: InsertFace = { id: 'M466S', model: 'M401', label: 'Noise Suppressor', groups: [], panel: M466S_PANEL };
+export const M466S: InsertFace = {
+  id: 'M466S', model: 'M401', label: 'Noise Suppressor', groups: [], panel: M466S_PANEL,
+  // its lamps as the DSP gives them, and the VU off the output (0 VU = −20 dBFS, as the M406M's)
+  meters: (live) => live ? { ...live.meters, vu: Math.max(-120, ...(live.out_dbfs ?? [])) + 20 } : {},
+};
