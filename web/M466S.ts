@@ -63,4 +63,5 @@ const M466S_PANEL: Panel = {
   ], 5),
 };
 
-export const M466S: InsertFace = { id: 'M466S', label: 'Noise Reduction', groups: [], panel: M466S_PANEL };
+/** on its face the M401 (user, 2026-12-08: "this should be called M401"); its DSP and saved settings stay the M466S */
+export const M466S: InsertFace = { id: 'M466S', model: 'M401', label: 'Noise Reduction', groups: [], panel: M466S_PANEL };
