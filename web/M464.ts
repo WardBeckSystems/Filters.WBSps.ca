@@ -10,19 +10,20 @@ import { hzs, cut } from './kit';
  */
 const M464_PANEL: Panel = {
   w: 53.54, top: 178, bottom: 30,
+  // centred on the panel (user, 2026-12-09: "m464 should be centered"): every part 5.5 mm across
   items: [
-    cut('hf', 'HF CUT', ['500', '1k', '2k', '3k', '4k', '5k', '6k', '8k', '10k', '12k', '15k'], [21.31, 154.37], 12, 'red'),
-    { kind: 'text', at: [21.31, 142.6], s: 'Hz', size: 2.3 },
-    { kind: 'wire', from: [11.5, 125.98], to: [31.81, 125.98] },
-    { kind: 'push', key: 'hf_in', label: 'HF CUT in', at: [11.5, 125.98], d: 8.4, colour: 'black' },
-    { kind: 'text', at: [4, 125.98], s: 'HF', size: 2.5, down: true },
-    { kind: 'led', label: 'HF CUT in', at: [31.81, 125.98], colour: 'red', when: ['hf_in'] },
-    cut('lf', 'LF CUT', ['27', '45', '70', '100', '150', '220', '330', '500', '1k', '2k', '4k'], [21.23, 68.75], 12, 'green'),
-    { kind: 'text', at: [21.23, 57], s: 'Hz', size: 2.3 },
-    { kind: 'wire', from: [11.5, 35.5], to: [31.96, 35.5] },
-    { kind: 'push', key: 'lf_in', label: 'LF CUT in', at: [11.5, 35.5], d: 8.4, colour: 'red' },
-    { kind: 'text', at: [4, 35.5], s: 'LF', size: 2.5, down: true },
-    { kind: 'led', label: 'LF CUT in', at: [31.96, 35.5], colour: 'red', when: ['lf_in'] },
+    cut('hf', 'HF CUT', ['500', '1k', '2k', '3k', '4k', '5k', '6k', '8k', '10k', '12k', '15k'], [26.81, 154.37], 12, 'red'),
+    { kind: 'text', at: [26.81, 142.6], s: 'Hz', size: 2.3 },
+    { kind: 'wire', from: [17.00, 125.98], to: [37.31, 125.98] },
+    { kind: 'push', key: 'hf_in', label: 'HF CUT in', at: [17.00, 125.98], d: 8.4, colour: 'black' },
+    { kind: 'text', at: [9.50, 125.98], s: 'HF', size: 2.5, down: true },
+    { kind: 'led', label: 'HF CUT in', at: [37.31, 125.98], colour: 'red', when: ['hf_in'] },
+    cut('lf', 'LF CUT', ['27', '45', '70', '100', '150', '220', '330', '500', '1k', '2k', '4k'], [26.73, 68.75], 12, 'green'),
+    { kind: 'text', at: [26.73, 57], s: 'Hz', size: 2.3 },
+    { kind: 'wire', from: [17.00, 35.5], to: [37.46, 35.5] },
+    { kind: 'push', key: 'lf_in', label: 'LF CUT in', at: [17.00, 35.5], d: 8.4, colour: 'red' },
+    { kind: 'text', at: [9.50, 35.5], s: 'LF', size: 2.5, down: true },
+    { kind: 'led', label: 'LF CUT in', at: [37.46, 35.5], colour: 'red', when: ['lf_in'] },
   ],
 };
 
