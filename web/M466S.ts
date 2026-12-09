@@ -29,17 +29,17 @@ const M466S_PANEL: Panel = {
     { kind: 'led', label: 'REDUCTION over 6 dB', at: [10.87, 181.17], colour: 'green', meter: 'led6' },
     { kind: 'text', at: [4.2, 181.17], s: '6' },
     // REDUCTION (yellow), the NR lamp over its red key, RLS (yellow)
-    { kind: 'knob', key: 'reduction_db', label: 'REDUCTION', at: [11.95, 165.11], d: 11, cap: 'black', min: 0, max: 40, step: 0.5, unit: 'dB',
+    { kind: 'knob', flute: true, key: 'reduction_db', label: 'REDUCTION', at: [11.95, 165.11], d: 11, cap: 'black', min: 0, max: 40, step: 0.5, unit: 'dB',
       scale: [[0, '0'], [10, '10'], [20, '20'], [30, '30'], [40, '40']] },
     { kind: 'text', at: [12, 154.4], s: 'REDUCTION', size: 2.3 },
     { kind: 'led', label: 'NR (reducing over 3 dB)', at: [10.94, 146.24], colour: 'red', meter: 'nr_led', when: ['nr', 'insert'] },
     { kind: 'wire', from: [10.94, 146.24], to: [10.94, 133] },
     { kind: 'push', key: 'nr', label: 'NR (noise reduction in / out)', at: [10.94, 133], d: 9.2, colour: 'red' },
     { kind: 'text', at: [3, 133], s: 'NR', size: 2.3, down: true },
-    { kind: 'knob', key: 'rls_ms', label: 'RLS', at: [34.08, 144.69], d: 11, cap: 'black', min: 10, max: 1000, log: true, unit: 'ms', scale: [[10, '10ms'], [1000, '1s']] },
+    { kind: 'knob', flute: true, key: 'rls_ms', label: 'RLS', at: [34.08, 144.69], d: 11, cap: 'black', min: 10, max: 1000, log: true, unit: 'ms', scale: [[10, '10ms'], [1000, '1s']] },
     { kind: 'text', at: [34, 134.4], s: 'RLS' },
     // THLD (white)
-    { kind: 'knob', key: 'thld_db', label: 'THLD', at: [33.53, 181.17], d: 11, cap: 'black', min: -10, max: 20, step: 0.5, unit: 'dB',
+    { kind: 'knob', flute: true, key: 'thld_db', label: 'THLD', at: [33.53, 181.17], d: 11, cap: 'black', min: -10, max: 20, step: 0.5, unit: 'dB',
       scale: [[-10, '-10'], [0, '0'], [10, '+10'], [20, '+20']] },
     { kind: 'text', at: [34, 170.8], s: 'THLD' },
     // LEARN (black, its amber lamp), ADAPT (white), SMOOTH (the big black knob)
@@ -48,7 +48,7 @@ const M466S_PANEL: Panel = {
     { kind: 'text', at: [3, 115.58], s: 'LEARN', size: 2.3, down: true },
     { kind: 'push', key: 'adapt', label: 'ADAPT (follow the noise all the time)', at: [10.87, 99.51], d: 9.2, colour: 'white' },
     { kind: 'text', at: [10.9, 92.3], s: 'ADAPT', size: 2.2 },
-    { kind: 'knob', key: 'smooth', label: 'SMOOTH', at: [33.77, 115.04], d: 15, min: 0, max: 100, step: 1, unit: '%', ticks: 11, scale: [[0, '0'], [100, '100']] },
+    { kind: 'knob', flute: true, key: 'smooth', label: 'SMOOTH', at: [33.77, 115.04], d: 15, min: 0, max: 100, step: 1, unit: '%', ticks: 11, scale: [[0, '0'], [100, '100']] },
     { kind: 'text', at: [34, 102.4], s: 'SMOOTH' },
     // HUM: the lamp over its red key, 50 / 60 (white) beside it
     { kind: 'led', label: 'HUM', at: [11.18, 56.82], colour: 'red', when: ['hum', 'insert'] },
