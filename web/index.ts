@@ -41,7 +41,7 @@ export const FILTER_FACES: InsertFace[] = [...pairs(M464, M462, true), nr(1), nr
 export class FiltersView {
   constructor(private el: HTMLElement) {}
   build(): this {
-    new InsertRack(this.el, FILTER_FACES).build();
+    new InsertRack(this.el, FILTER_FACES, 'EQ').build();
     return this;
   }
 }
