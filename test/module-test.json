@@ -1,0 +1,8 @@
+{
+  "views": [
+    {"view": "filters", "minModules": 10, "models": ["M464", "M462", "M404", "M462A", "M462B", "M402B"]}
+  ],
+  "api": [
+    {"path": "/api/racks", "keys": ["modules", "racks"]}
+  ]
+}
