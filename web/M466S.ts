@@ -53,9 +53,11 @@ const M466S_PANEL: Panel = {
     { kind: 'text', at: [34, 102.4], s: 'SMOOTH' },
     // HUM: the lamp over its red key, 50 / 60 (white) beside it
     // the small square VU, the output (user, 2026-12-09: "this needs the smal square vu meter"), between ADAPT and HUM
-    { kind: 'vu', at: [22.5, 66.2], w: 30, h: 30, meter: 'vu', square: true }, // larger, a black bezel (user, 2026-12-09: "it can be larger and have a black bezel"; insert-rack.css)
+    // larger, a black bezel (user, 2026-12-09: "it can be larger and have a black bezel"; insert-rack.css); the module's
+    // width (user, 2026-12-12: "the meter here can be the width of the modules")
+    { kind: 'vu', at: [23.5, 68], w: 50, h: 35, meter: 'vu', square: true },
     { kind: 'led', label: 'HUM', at: [11.18, 40.82], colour: 'red', when: ['hum'] },
-    { kind: 'wire', from: [11.18, 56.82], to: [11.18, 45] },
+    { kind: 'wire', from: [11.18, 50.5], to: [11.18, 45] },
     { kind: 'push', key: 'hum', label: 'HUM (notch the mains and four harmonics)', at: [11.18, 29.0], d: 9.2, colour: 'red' },
     { kind: 'text', at: [3, 29.0], s: 'HUM', size: 2.3, down: true },
     { kind: 'push', key: 'hum60', label: '60 Hz mains (out: 50 Hz)', at: [34, 35.93], d: 9.2, colour: 'white' },
