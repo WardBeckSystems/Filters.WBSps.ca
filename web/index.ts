@@ -13,6 +13,8 @@
  *   M402B  Effects Equalizer (1970): HF, PRES on five frequencies, LF on four or OFF, LF CUT
  *   M466S  Noise Reduction: the panel of the M466, used for spectral noise reduction (REDUCTION, THLD, RLS, LEARN,
  *          ADAPT, SMOOTH, HUM 50 / 60)
+ *   M464V  Variable Filter (2026|59, rack 4; its own repo Variable-Filter.WBSps.ca): HP / LP / BP / NOTCH / AP,
+ *          Butterworth / Bessel / Linkwitz-Riley, 6 … 48 dB/oct, 10 Hz … 22 kHz
  *
  * Why: the user asked for filters and equalisers on the inputs of the router (PROCESSING → FILTERS).
  *
@@ -27,6 +29,7 @@ import { M462A } from './M462A';
 import { M462B } from './M462B';
 import { M402B } from './M402B';
 import { M466S } from './M466S';
+import { m464v } from '../../Variable-Filter.WBSps.ca/web';
 
 /**
  * Makes four pairs of filter `a` and equaliser `b`, with the copy numbers from `from` (.2, .3 …).
@@ -49,8 +52,13 @@ const pairs = (a: InsertFace, b: InsertFace, first: boolean, from = [1, 1]): Ins
  * I would like a M466S").
  */
 const nr = (k: number): InsertFace => ({ ...M466S, id: k === 1 ? 'M466S' : `M466S.${k}` });
+/**
+ * Rack 4: the variable filters of the DSP audit (2026-12-13, issue #124: "PROCESSING > FILTERS rack 4"), four M464V.
+ * Why: the M464's continuous sibling stands in a rack of its own after the catalogue modules.
+ */
+const rack4: InsertFace[] = [1, 2, 3, 4].map((k) => ({ ...m464v(k === 1 ? 'M464V' : `M464V.${k}`), rackBreak: k === 1 }));
 /** All the faces of the FILTERS rack, in rack order. Why: the rack and the DATA view show the same modules. */
-export const FILTER_FACES: InsertFace[] = [...pairs(M464, M462, true), nr(1), nr(2), ...pairs(M404, M462A, false), M462B, { ...M462B, id: 'M462B.2' }, ...pairs(M404, M402B, false, [5, 1]), nr(3), nr(4)];
+export const FILTER_FACES: InsertFace[] = [...pairs(M464, M462, true), nr(1), nr(2), ...pairs(M404, M462A, false), M462B, { ...M462B, id: 'M462B.2' }, ...pairs(M404, M402B, false, [5, 1]), nr(3), nr(4), ...rack4];
 
 /** The FILTERS view. Why: src/app.ts builds each footer view through one class with `build()`. */
 export class FiltersView {
