@@ -1,11 +1,17 @@
 /*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
-/** The FILTERS rack's M404 Hi-Lo Pass Equalizer (1968|1): HI / BOTH / LO, LF and HF CUT with OFF. */
+/**
+ * The face of the M404 Hi-Lo Pass Equalizer (1968|1) in the FILTERS rack: HI / BOTH / LO, LF and HF CUT with OFF.
+ *
+ * Why a separate file: each module face has its own file. Used by: index.ts.
+ */
 
 import type { InsertFace, Panel } from '../../src/modules/insert-rack';
 import { hzs, cut, inY, inRow } from './kit';
 
-/** The M404A outline drawing (404-04-010): HF CUT ×1K, the HI / BOTH / LO selector, LF CUT ×100, EQUALIZER ON and
- *  its lamp, down a 1.58 in panel (no hole trace: placed from the drawing). */
+/**
+ * The M404 panel, from the M404A outline drawing (404-04-010): HF CUT ×1K, the HI / BOTH / LO selector, LF CUT ×100,
+ * and EQUALIZER ON with its lamp, on a 1.58 in panel. Why: there is no hole trace, so the parts come from the drawing.
+ */
 const M404_PANEL: Panel = {
   w: 40.13, top: 152, bottom: 14,
   items: [
@@ -19,6 +25,7 @@ const M404_PANEL: Panel = {
   ],
 };
 
+/** The M404 face. Why: index.ts pairs it with the M462A and the M402B. */
 export const M404: InsertFace = {
   id: 'M404', label: 'Hi-Lo Pass EQ', inKey: 'eq_on', panel: M404_PANEL,
   groups: [

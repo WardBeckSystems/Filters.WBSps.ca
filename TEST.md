@@ -1,35 +1,46 @@
 # Test: FILTERS rack
 
-The M464, M404, M462, M462A, M462B (and M402B) filters and equalisers as inserts on router inputs.
+The M464, M404, M462, M462A, M462B, M402B and M466S as inserts on the inputs of the router.
 
-## Automated
+## Automated test
 
-From the XTM ([XTM.WBSps.ca](https://github.com/WardBeckSystems/XTM.WBSps.ca), where this repo is a submodule):
+Run this command in the XTM ([XTM.WBSps.ca](https://github.com/WardBeckSystems/XTM.WBSps.ca), where this repo is a
+submodule):
 
 ```sh
 node tools/module-test.mjs Filters.WBSps.ca
 ```
 
-It runs what [test/module-test.json](test/module-test.json) lists:
+The command uses [test/module-test.json](test/module-test.json). It checks these items:
 
-- links: every link in this repo's Markdown and HTML resolves, files tracked by git, `#anchors` on their headings
-- browser: the XTM built and opened headless, PROCESSING → FILTERS pressed: at least 10 modules; M464, M462, M404, M462A, M462B, M402B shown; no part spilling out of a module, no script error
-- api (when the Tap answers on :8467, GET only): `/api/racks` answers 200 JSON with the listed keys
+| Check | What it checks |
+|---|---|
+| Links | Each link in the Markdown and HTML of this repo goes to a file that git tracks, and each `#anchor` goes to a heading. |
+| The XTM, headless, on PROCESSING → FILTERS | Min. 10 modules. The M464, M462, M404, M462A, M462B and M402B show. No part is outside its module. No script error. |
+| `GET /api/racks` (only when the Tap answers on :8467) | Status 200, JSON with the keys `modules` and `racks` |
 
-Exit 0: every part passed or was skipped. A failure says why under the summary table; the screenshot is in the scratch folder.
+Exit 0: each check passed or was skipped. On a failure, the reason is below the summary table. The screenshot is in
+the scratch folder.
 
-## By hand
+## Test by hand
 
 Start the Audio Tap (`http://localhost:8467`) and open the XTM.
 
-1. Open PROCESSING → FILTERS. Pick a router input on a module's RECEIVER: the IN bars move; it transmits `<source>.Filtered` or `.Equalized`.
-2. On the M464 turn HF CUT and LF CUT through their eleven positions: each key's lamp lights and the OUT bars change.
-3. On the M404 press EQUALIZER ON (amber lamp), switch HI / BOTH / LO.
-4. On an M462 / M462A / M462B turn a band's gain: the sound changes; double-click a knob: back to its default.
-5. Hold a model number 0.6 s: the module goes first in the rack and its deep settings (IN VU, PREAMP, the measured curve, SETTINGS, OUT VU) fill the rest. Hold again or Escape: back.
-6. Rest the pointer on a control: its `/api/racks` call shows.
+1. Open PROCESSING → FILTERS. On the RECEIVER of a module, pick an input of the router. Make sure that the IN bars
+   move, and that the module transmits `<source>.Filtered` or `<source>.Equalized`.
+2. On the M464, turn HF CUT and LF CUT through their eleven positions. Make sure that the lamp of each key comes on
+   and that the OUT bars change.
+3. On the M404, push EQUALIZER ON (amber lamp). Set HI, BOTH and LO.
+4. On an M462, M462A or M462B, turn the gain of a band. Make sure that the sound changes. Double-click the knob.
+   Make sure that it goes back to its default.
+5. Hold a model number for 0.6 s. Make sure that the module goes to the first place, and that its deep settings
+   (IN VU, PREAMP, the curve, SETTINGS, OUT VU) fill the rest. Hold it again or push Escape to go back.
+6. Rest the pointer on a control. Make sure that its `/api/racks` call shows.
+
+Last test by hand: not recorded.
 
 ## Links
 
-[.github/workflows/links.yml](.github/workflows/links.yml) checks every Markdown link on each push, pull request and weekly
-(two at a time; a 429 counts as fine). Outside links from here: add `--external` to the command above.
+[.github/workflows/links.yml](.github/workflows/links.yml) checks each Markdown link on each push, each pull request
+and each week (two at a time; a 429 counts as a pass). To check outside links too, add `--external` to the command
+above.

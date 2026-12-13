@@ -1,11 +1,18 @@
 /*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
 /**
- * The FILTERS rack's M402B Effects Equalizer (1970|3): HF, PRES on five frequencies, LF on four or OFF, LF CUT.
- * The DSP is the module repo's own (MODULES.FILTERS.M402B-Effects-Equalizer/SOFTWARE/plugin, the crate of its VST3 /
- * CLAP). The face after the 400-series style guide (user, 2026-12-07): PRES and LF each a concentric switch, the
- * frequency the winged outer ring (its legends small round the bottom arc), the gain the small knob on it; HF the
- * gain alone, non-winged. The gain dial as the layout drawing B 402-04-005 prints it: 0 at the bottom, "+ 0 −"
- * (boost up the left, cut up the right), the band's name over the top. LF CUT's key and lamp at the foot.
+ * The face of the M402B Effects Equalizer (1970|3) in the FILTERS rack: HF, PRES on five frequencies, LF on four or
+ * OFF, LF CUT.
+ *
+ * The DSP is the crate of the module repo (MODULES.FILTERS.M402B-Effects-Equalizer/SOFTWARE/plugin), which is also
+ * its VST3 / CLAP plugin. The face follows the 400-series style guide (user, 2026-12-07):
+ * - PRES and LF are concentric switches. The frequency is the winged outer ring, with small legends around the
+ *   bottom arc. The gain is the small knob on the ring.
+ * - HF is a gain knob alone, with no wings.
+ * - The gain dial is as the layout drawing B 402-04-005 shows it: 0 at the bottom, "+ 0 −" (boost up the left, cut
+ *   up the right), and the name of the band above it.
+ * - The LF CUT key and its lamp are at the bottom.
+ *
+ * Why a separate file: each module face has its own file. Used by: index.ts.
  */
 
 import type { InsertFace, Panel, PanelItem, PanelKnob } from '../../src/modules/insert-rack';
@@ -16,7 +23,7 @@ const PRES = ['10', '8', '6', '4', '2', '0', '2', '4', '6', '8', '10'];
 const PRES_F = ['5k', '3.4', '2.5', '1.4', '.7'];
 const LF_F = ['250', '150', '100', '70', 'OFF'];
 
-/** a switch over its legends, evenly over `arc` */
+/** Makes a step switch with its legends spread evenly over `arc`. Why: each control of the M402B is a switch. */
 const sw = (key: string, label: string, legends: string[], at: [number, number], d: number, arc: [number, number], more: Partial<PanelKnob> = {}): PanelKnob => ({
   kind: 'knob', key, label, at, d, arc, cap: 'black', min: 0, max: legends.length - 1, step: 1, ticks: legends.length,
   scale: legends.map((l, i): [number, string] => [i, l]), fmt: (v: number) => legends[Math.round(v)] ?? '', ...more,
@@ -25,18 +32,23 @@ const sw = (key: string, label: string, legends: string[], at: [number, number],
 const WIN = { top: 172, bottom: 18 };
 const W = +(176 * V176.k).toFixed(2);
 const [G_HF, G_PRES, G_LF] = gains(downAt(V176, WIN, HF_AT), (downAt(V176, WIN, LF_AT) - downAt(V176, WIN, HF_AT)) / 2, 3);
-/** the winged ring's skirt, mm (the guide's 68 of a 200-unit knob), as big as the panel's width takes with the
- *  face's lettering; the gain legends at 1.5 of its radius, the frequencies a line further out between them, the
- *  non-winged HF knob 56 / 68 of it, the small knob on the ring 0.52 */
+/**
+ * The sizes of the concentric switch, in mm. RING is the skirt of the winged ring (the guide's 68 of a 200-unit
+ * knob), as large as the panel width allows with the lettering. The gain legends are at 1.5 × its radius. The
+ * frequency legends are one line further out. The HF knob (no wings) is 56 / 68 of RING. The small knob on the ring
+ * is 0.52 of RING. Why: the 400-series style guide gives these ratios.
+ */
 const RING = 16, R = RING / 2, GAIN_R = +(1.5 * R).toFixed(2), FREQ_R = +(GAIN_R + 3.6).toFixed(2);
-/** gain: 10 up the left at −30°, 0 at the bottom, 15 up the right at +30°; frequency: the bottom arc, 22.5° a step */
+/** The arcs of the dials. Gain: 10 up the left at −30°, 0 at the bottom, 15 up the right at +30°. Frequency: the bottom arc, 22.5° for each step. Why: drawing B 402-04-005. */
 const GAIN_ARC: [number, number] = [-30, -330], FREQ_ARC: [number, number] = [-135, -225];
-/** "+ 0 −" either side of 0 (a third of a step) */
+/** Gives the "+" and "−" legends, one third of a step on each side of 0. Why: the drawing prints "+ 0 −" on the gain dial. */
 const signs = (n: number): [number, string][] => [[(n - 1) / 2 - 0.36, '+'], [(n - 1) / 2 + 0.36, '−']];
+/** Makes a gain knob: the small knob on a ring (`onRing`) or the HF knob alone. Why: three bands use it. */
 const gain = (key: string, legends: string[], at: [number, number], more: Partial<PanelKnob>): PanelKnob => {
   const k = sw(key, 'dB', legends, at, more.onRing ? +(0.523 * RING).toFixed(2) : +(RING * 56 / 68).toFixed(2), GAIN_ARC, { scaleR: GAIN_R, ...more });
   return { ...k, scale: [...k.scale, ...signs(legends.length)] };
 };
+/** Makes one band: its name, its frequency ring (`f`, or null for HF) and its gain knob. Why: HF, PRES and LF have the same layout. */
 const band = (name: string, f: [string, string, string[]] | null, g: [string, string[]], down: number): PanelItem[] => {
   const at = vAt(V176, 88, down);
   return [
@@ -45,7 +57,7 @@ const band = (name: string, f: [string, string, string[]] | null, g: [string, st
     gain(g[0], g[1], at, { onRing: !!f }),
   ];
 };
-/** LF CUT's row where the other filters have their IN row: "LF" letter over letter, the white key, a line, its lamp */
+/** The LF CUT row, where the other filters have their IN row: "LF" letter over letter, the white key, a wire, the lamp. Why: the rows line up across the rack. */
 const cutY = inY(WIN), cutKey = 11.5, cutLamp = +(W * 0.597).toFixed(2);
 const M402B_PANEL: Panel = {
   w: W, ...WIN,
@@ -60,6 +72,7 @@ const M402B_PANEL: Panel = {
   ],
 };
 
+/** The M402B face. Why: index.ts puts it in rack 3 with the M404. */
 export const M402B: InsertFace = {
   id: 'M402B', label: 'Effects EQ', panel: M402B_PANEL,
   groups: [

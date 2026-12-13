@@ -1,16 +1,22 @@
 /*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
-/** The FILTERS rack's M464 High Pass Low Pass Filter (1976|9): LF CUT and HF CUT, eleven positions each, 18 dB/oct. */
+/**
+ * The face of the M464 High Pass Low Pass Filter (1976|9) in the FILTERS rack: LF CUT and HF CUT, eleven positions
+ * each, 18 dB/oct.
+ *
+ * Why a separate file: each module face has its own file. Used by: index.ts.
+ */
 
 import type { InsertFace, Panel } from '../../src/modules/insert-rack';
 import { hzs, cut } from './kit';
 
 /**
- * The M464 and M404 as their repos draw them: the holes from MECHANICAL/<M>.model.json (mm, x across from the left
- * edge, y up from the bottom), the legends from the front-panel drawings, the caps from PHOTOS/.
+ * The M464 panel, as its repo draws it. The holes come from MECHANICAL/<M>.model.json (mm, x across from the left
+ * edge, y up from the bottom). The legends come from the front-panel drawings. The caps come from PHOTOS/.
+ * Why: the face must look like the module.
  */
 const M464_PANEL: Panel = {
   w: 53.54, top: 178, bottom: 30,
-  // centred on the panel (user, 2026-12-09: "m464 should be centered"): every part 5.5 mm across
+  // All parts are 5.5 mm across, so that they are on the centre of the panel (user, 2026-12-09: "m464 should be centered").
   items: [
     cut('hf', 'HF CUT', ['500', '1k', '2k', '3k', '4k', '5k', '6k', '8k', '10k', '12k', '15k'], [26.81, 154.37], 12, 'red'),
     { kind: 'text', at: [26.81, 142.6], s: 'Hz', size: 2.3 },
@@ -27,6 +33,7 @@ const M464_PANEL: Panel = {
   ],
 };
 
+/** The M464 face. Why: index.ts pairs it with the M462 in rack 1. */
 export const M464: InsertFace = {
   id: 'M464', label: 'HP / LP Filter', panel: M464_PANEL,
   groups: [

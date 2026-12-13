@@ -1,15 +1,20 @@
 /*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
-/** The FILTERS rack's M462B Parametric EQ (1974|7): LF, LMF and HMF with Q, HF. */
+/**
+ * The face of the M462B Parametric EQ (1974|7) in the FILTERS rack: LF, LMF and HMF with Q, HF.
+ *
+ * Why a separate file: each module face has its own file. Used by: index.ts, src/modules/insert-faces.ts.
+ */
 
 import type { InsertFace, Panel, PanelItem, PanelKnob } from '../../src/modules/insert-rack';
 import { inY, inRow, vKnob, vText, vWire, DROP, vElbow, gains, GAIN14, dB, Hz, HF_AT, LF_AT, downAt, V176 } from './kit';
 
-/** The M462B (editor.rs, 176 × 770 from the photo): HF red, HMF amber, LMF yellow, LF green, EQ IN at the foot. */
+/** The Q scale legends of the M462B (editor.rs, 176 × 770 units from the photo: HF red, HMF amber, LMF yellow, LF green, EQ IN at the bottom). Why: the two Q knobs share it. */
 const Q5: [number, string][] = [[0, '.5'], [1, '3']];
+/** One band of the M462B: name, key prefix, cap colour, frequency range, scale, and a Q knob or not. Why: `band` draws the four bands from this data. */
 type Band = { name: string; key: string; cap: PanelKnob['cap']; hz: [number, number]; scale: [number, string][]; q?: boolean };
-/** the M462B's Q under its frequency: further down than the M462A's, the panel has the room (user, 2026-12-04: "fan
- *  this downwards ... use the space") */
+/** The distance in plugin units from a frequency down to its Q knob. It is more than on the M462A, because the panel has the space. Why: user, 2026-12-04: "fan this downwards ... use the space". */
 const B_Q_UNDER = 57;
+/** Makes one band at gain height `g`: name, elbow, Q (if any), frequency and gain. Why: the four bands have the same layout. */
 const band = (b: Band, g: number): PanelItem[] => [
   vText(V176, 100, g - DROP - 12, b.name, 12),
   ...vElbow(V176, [50, g - DROP], [126, g]),
@@ -21,6 +26,7 @@ const band = (b: Band, g: number): PanelItem[] => [
   vKnob(V176, Hz(`${b.key}_hz`, ...b.hz), 50, g - DROP, false, b.cap, b.scale, 9),
   vKnob(V176, dB(`${b.key}_gain_db`, 14), 126, g, false, b.cap, GAIN14, 11),
 ];
+/** The four bands, top to bottom. Why: `band` draws them in this order. */
 const B_BANDS: Band[] = [
   { name: 'HF', key: 'hf', cap: 'red', hz: [3000, 16000], scale: [[0, '3k'], [0.5, '8'], [1, '16']] },
   { name: 'HMF', key: 'hmf', cap: 'amber', hz: [800, 8000], scale: [[0, '.8k'], [0.5, '3'], [1, '8']], q: true },
@@ -37,6 +43,7 @@ const M462B_PANEL: Panel = {
   ],
 };
 
+/** The M462B face. Why: index.ts puts two in rack 2; other racks get it through the shell. */
 export const M462B: InsertFace = {
   id: 'M462B', label: 'Parametric EQ', inKey: 'eq_in', panel: M462B_PANEL,
   groups: [
