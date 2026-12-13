@@ -31,8 +31,6 @@ import { M462A } from './M462A';
 import { M462B } from './M462B';
 import { M402B } from './M402B';
 import { M466S } from './M466S';
-import { m464v } from '../../Variable-Filter.WBSps.ca/web';
-import { m462p } from '../../Parametric-EQ.WBSps.ca/web';
 
 /**
  * Makes four pairs of filter `a` and equaliser `b`, with the copy numbers from `from` (.2, .3 …).
@@ -55,19 +53,8 @@ const pairs = (a: InsertFace, b: InsertFace, first: boolean, from = [1, 1]): Ins
  * I would like a M466S").
  */
 const nr = (k: number): InsertFace => ({ ...M466S, id: k === 1 ? 'M466S' : `M466S.${k}` });
-/** Gives the id of copy `k` of model `m` (M464V, M464V.2 …). */
-const nth = (m: string, k: number) => (k === 1 ? m : `${m}.${k}`);
-/**
- * Rack 4: the variable filters and parametric equalisers of the DSP audit (2026-12-13, issues #124 and #125: "PROCESSING
- * > FILTERS rack 4"): three pairs of an M464V and a two-wide M462P, then a fourth M464V: ten modules wide.
- * Why: filter then EQ, as rack 1's M464 + M462 pairs (the signal runs left to right, rack order).
- */
-const rack4: InsertFace[] = [
-  ...[1, 2, 3].flatMap((k) => [{ ...m464v(nth('M464V', k)), rackBreak: k === 1 }, m462p(nth('M462P', k))]),
-  m464v(nth('M464V', 4)),
-];
 /** All the faces of the FILTERS rack, in rack order. Why: the rack and the DATA view show the same modules. */
-export const FILTER_FACES: InsertFace[] = [...pairs(M464, M462, true), nr(1), nr(2), ...pairs(M404, M462A, false), M462B, { ...M462B, id: 'M462B.2' }, ...pairs(M404, M402B, false, [5, 1]), nr(3), nr(4), ...rack4];
+export const FILTER_FACES: InsertFace[] = [...pairs(M464, M462, true), nr(1), nr(2), ...pairs(M404, M462A, false), M462B, { ...M462B, id: 'M462B.2' }, ...pairs(M404, M402B, false, [5, 1]), nr(3), nr(4)];
 
 /** The FILTERS view. Why: src/app.ts builds each footer view through one class with `build()`. */
 export class FiltersView {
