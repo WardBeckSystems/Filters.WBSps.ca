@@ -15,7 +15,7 @@ const M464_PANEL: Panel = {
     cut('hf', 'HF CUT', ['500', '1k', '2k', '3k', '4k', '5k', '6k', '8k', '10k', '12k', '15k'], [26.81, 154.37], 12, 'red'),
     { kind: 'text', at: [26.81, 142.6], s: 'Hz', size: 2.3 },
     { kind: 'wire', from: [17.00, 125.98], to: [37.31, 125.98] },
-    { kind: 'push', key: 'hf_in', label: 'HF CUT in', at: [17.00, 125.98], d: 8.4, colour: 'black' },
+    { kind: 'push', key: 'hf_in', label: 'HF CUT in', at: [17.00, 125.98], d: 8.4, colour: 'red' },
     { kind: 'text', at: [9.50, 125.98], s: 'HF', size: 2.5, down: true },
     { kind: 'led', label: 'HF CUT in', at: [37.31, 125.98], colour: 'red', when: ['hf_in'] },
     cut('lf', 'LF CUT', ['27', '45', '70', '100', '150', '220', '330', '500', '1k', '2k', '4k'], [26.73, 68.75], 12, 'green'),
