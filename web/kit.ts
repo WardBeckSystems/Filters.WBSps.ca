@@ -41,7 +41,18 @@ export const inY = (p: { top: number; bottom: number }) => +(p.top - IN_AT * (p.
  * Why: the M464 writes HF / LF this way (user, 2026-12-05: "the L on top of the F is how the E and Q should be on
  * all the modules, no IN").
  */
-export const eq = (keyX: number, y: number): PanelItem => ({ kind: 'text', at: [+(keyX - 7.5).toFixed(2), y], s: 'EQ', size: 2.5, down: true });
+export const eq = (keyX: number, y: number): PanelItem => keyName('EQ', [keyX, y]);
+/**
+ * Writes the short name `s` of a module letter over letter beside its on key at `at` (left of it, or `right`), the
+ * gap `gap` mm from the key's centre: EQ on the filters, LIM / COMP / DEESS on the M466 parts, NNG on the M467.
+ *
+ * Why: user, 2026-12-13: the M467's red key had no letters beside it; mark it NNG letter over letter, as the M466
+ * shows EQ and INS and the M466L LIM, and every module added recently in this style. One helper, so the name sits
+ * the same on every face.
+ * Used by: `eq`, and through src/modules/insert-kit.ts by the faces of the other module repos.
+ */
+export const keyName = (s: string, at: [number, number], side: 'left' | 'right' = 'left', gap = 7.5, size = 2.5): PanelItem =>
+  ({ kind: 'text', at: [+(at[0] + (side === 'left' ? -gap : gap)).toFixed(2), at[1]], s, size, down: true });
 /**
  * Makes the IN row of a panel `w` mm wide: "EQ", the key, a wire, and the lamp.
  *
