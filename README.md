@@ -29,7 +29,7 @@ inserts on the inputs of the router.
 
 - The M464 and the M404 come from the hole traces and the drawings of their repos.
 - The M462, M462A and M462B copy their VST3 / CLAP faces. A square elbow wire goes from the frequency of each band
-  to its gain knob. On the M462A and M462B the name of the band is in the wire, at the 0 of the gain knob. The gains
+  to its gain knob. The name of the band is in the wire, at the 0 of the gain knob. The gains
   are on the right. The Qs are below their frequencies.
 - The M402B follows the 400-series style guide: concentric switches with a winged frequency ring.
 
