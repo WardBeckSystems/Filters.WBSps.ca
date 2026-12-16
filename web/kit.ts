@@ -110,20 +110,25 @@ export const vWire = (v: Vst, a: [number, number], b: [number, number]): PanelIt
  * proportions the rise = run … do that for the others").
  */
 export const DROP = 126 - 50;
+/** How far above a gain knob its band name stands, in plugin units: the place of the 0 legend. `NAME_GAP` keeps the wire clear of the letters. */
+const NAME_UP = 36, NAME_GAP = 12;
 /**
- * Makes the wire from a frequency control to its gain knob: across, then 90° down into the gain knob at its 0.
+ * Makes the wire from a frequency control to its gain knob: across, then 90° down to the name of the band, which
+ * stands at the 0 of the gain knob, in place of the figure.
  *
  * Why: the M462 has this wire, and the user wants it on each band (user, 2026-12-04: "I want the line from knob to
- * knob … and the offset by 90 degrees"; "nice similar looking elbows").
+ * knob … and the offset by 90 degrees"; "nice similar looking elbows"). The name is in the line, above the gain, as on
+ * the panels of the M462, M462A and M462B (the archive photos; user, 2026-12-16: "the HF should be where the 0" is).
  */
-export const vElbow = (v: Vst, from: [number, number], gain: [number, number]): PanelItem[] => [
-  vWire(v, from, [gain[0], from[1]]), vWire(v, [gain[0], from[1]], gain),
+export const vElbow = (v: Vst, from: [number, number], gain: [number, number], name: string): PanelItem[] => [
+  vWire(v, from, [gain[0], from[1]]), vWire(v, [gain[0], from[1]], [gain[0], gain[1] - NAME_UP - NAME_GAP]),
+  vText(v, gain[0], gain[1] - NAME_UP, name, 12),
 ];
 /** Gives `n` gain positions, `pitch` apart, from `first`. Why: the gains on the right side have equal spaces (user, 2026-12-04: "the gains should be evenly spaced"). */
 export const gains = (first: number, pitch: number, n: number) => Array.from({ length: n }, (_, i) => first + i * pitch);
 
-/** The scale legends of a ±14 dB gain knob. Why: the M462A and M462B gains share it. */
-export const GAIN14: [number, string][] = [[0, '-14'], [0.25, '-7'], [0.5, '0'], [0.75, '+7'], [1, '+14']];
+/** The scale legends of a ±14 dB gain knob. No 0: the name of the band is there (`vElbow`). Why: the M462A and M462B gains share it. */
+export const GAIN14: [number, string][] = [[0, '-14'], [0.25, '-7'], [0.75, '+7'], [1, '+14']];
 /** Gives a gain range of ±`max` dB in 0.5 dB steps. Why: each EQ band has one. */
 export const dB = (key: string, max: number): Range => ({ key, label: 'dB', min: -max, max, step: 0.5, unit: 'dB' });
 /** Gives a log frequency range in Hz. Why: each swept band has one. */

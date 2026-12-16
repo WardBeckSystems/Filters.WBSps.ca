@@ -16,8 +16,7 @@ type Band = { name: string; key: string; cap: PanelKnob['cap']; hz: [number, num
 const B_Q_UNDER = 57;
 /** Makes one band at gain height `g`: name, elbow, Q (if any), frequency and gain. Why: the four bands have the same layout. */
 const band = (b: Band, g: number): PanelItem[] => [
-  vText(V176, 100, g - DROP - 12, b.name, 12),
-  ...vElbow(V176, [50, g - DROP], [126, g]),
+  ...vElbow(V176, [50, g - DROP], [126, g], b.name),
   ...(b.q ? [
     vWire(V176, [50, g - DROP], [50, g - DROP + B_Q_UNDER]),
     vKnob(V176, { key: `${b.key}_q`, label: 'Q', min: 0.5, max: 3, step: 0.05 }, 50, g - DROP + B_Q_UNDER, false, 'black', Q5, 6),

@@ -19,20 +19,17 @@ const M462A_PANEL: Panel = {
   items: [
     // The gains are on the right, as on the M462 and M462B. The shape keys and the Qs are on the left, the side of
     // the filter (user, 2026-12-04).
-    vText(V176, 100, A_HF - DROP - 12, 'HF', 12),
-    ...vElbow(V176, [50, A_HF - DROP], [126, A_HF]),
+    ...vElbow(V176, [50, A_HF - DROP], [126, A_HF], 'HF'),
     vKnob(V176, dB('hf_gain_db', 14), 126, A_HF, false, 'red', GAIN14, 11),
     vPush(V176, 'hf_10k', 'HF 10k (out: 3k)', 50, A_HF - DROP, false, 'white'),
     vText(V176, 50, A_HF - DROP - 21, 'SHELF', 8.5), vText(V176, 50, A_HF - DROP + 21, '10k / 3k', 8),
-    vText(V176, 100, A_MID - DROP - 12, 'MID', 12),
-    ...vElbow(V176, [50, A_MID - DROP], [126, A_MID]),
+    ...vElbow(V176, [50, A_MID - DROP], [126, A_MID], 'MID'),
     vWire(V176, [50, A_MID - DROP], [50, A_MID - DROP + Q_UNDER]),
     vKnob(V176, Hz('mid_hz', 200, 7000), 50, A_MID - DROP, false, 'yellow', [[0, '.2'], [0.35, '1'], [0.7, '3'], [1, '7k']], 9),
     vKnob(V176, dB('mid_gain_db', 14), 126, A_MID, false, 'yellow', GAIN14, 11),
     vKnob(V176, { key: 'mid_q', label: 'Q', min: 0.6, max: 2.5, step: 0.05 }, 50, A_MID - DROP + Q_UNDER, false, 'black', [[0, '.6'], [1, '2.5']], 6),
     vText(V176, 50, A_MID - DROP + Q_UNDER + 32, 'Q', 10),
-    vText(V176, 100, A_LF - DROP - 12, 'LF', 12),
-    ...vElbow(V176, [50, A_LF - DROP], [126, A_LF]),
+    ...vElbow(V176, [50, A_LF - DROP], [126, A_LF], 'LF'),
     vWire(V176, [50, A_LF - DROP], [50, A_LF - DROP + 62]),
     vKnob(V176, dB('lf_gain_db', 14), 126, A_LF, false, 'green', GAIN14, 11),
     vPush(V176, 'lf_150', 'LF 150 (out: 50)', 50, A_LF - DROP, false, 'white'),
