@@ -1,4 +1,4 @@
-# Test: FILTERS rack
+# Test: FILTERS bucket
 
 The M464, M404, M462, M462A, M462B, M402B and M466S as inserts on the inputs of the router.
 

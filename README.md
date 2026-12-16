@@ -1,6 +1,6 @@
-# Filters.WBSps.ca: the FILTERS rack
+# Filters.WBSps.ca: the FILTERS bucket
 
-The FILTERS rack of the Ward-Beck XTM. It holds the Ward-Beck cut filters, equalisers and a noise reduction, as
+The FILTERS bucket of the Ward-Beck XTM. It holds the Ward-Beck cut filters, equalisers and a noise reduction, as
 inserts on the inputs of the router.
 
 - The XTM shows it under **PROCESSING → FILTERS**.
@@ -17,9 +17,9 @@ inserts on the inputs of the router.
 | **M402B** | Effects Equalizer (1970\|3) | HF, PRES on five frequencies, LF on four or OFF, LF CUT |
 | **M466S** | Noise Reduction (face: M401 NOISE SUPPRESSOR) | REDUCTION, THLD, NR, RLS, LEARN, ADAPT, SMOOTH, HUM 50 / 60, a square VU |
 
-## Racks
+## Buckets
 
-| Rack | Modules |
+| Bucket | Modules |
 |---|---|
 | 1 | Four pairs M464 + M462, then two M466S |
 | 2 | Four pairs M404 + M462A, then two M462B |
@@ -42,7 +42,7 @@ inserts on the inputs of the router.
 | Keys | Latch (wink switches). |
 | Knobs | Turn with a drag, the wheel or the arrow keys. A double-click sets the default. |
 | Lamps | Light from the meters of the module. |
-| Model number | Hold it (0.6 s): the module moves to the first place of the rack. Its deep settings fill the rest: IN VU, PREAMP (GAIN, DRIVE, OUTPUT), the frequency response (WebAssembly, Ward-Beck-Plugin-Core `web-dsp`), SETTINGS, OUT VU. Hold it again, push CLOSE or push Escape to go back. |
+| Model number | Hold it (0.6 s): the module moves to the first place of the bucket. Its deep settings fill the rest: IN VU, PREAMP (GAIN, DRIVE, OUTPUT), the frequency response (WebAssembly, Ward-Beck-Plugin-Core `web-dsp`), SETTINGS, OUT VU. Hold it again, push CLOSE or push Escape to go back. |
 
 Rest the pointer on a control to see its `/api/racks` call. Without the Tap, the modules show idle, with a note that
 they need the Tap.
