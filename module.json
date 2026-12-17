@@ -1,0 +1,24 @@
+{
+  "modules": [
+    {
+      "model": "M462",
+      "name": "Equalizer",
+      "does": "HF, MF AND LF EQUALIZER",
+      "view": "filters",
+      "archive": "M462",
+      "from": null,
+      "core": { "repo": "WardBeckSystems/MODULES.FILTERS.M462-Equalizer-Module", "path": "SOFTWARE/plugin/src", "crate": "wbs-m462" },
+      "engine": { "plugin": "racks", "device": "M462.*" },
+      "io": { "in": "audio", "out": "audio" },
+      "guide": [
+        "PUSH the bottom screw to open RECEIVER.",
+        "PICK the source at RECEIVER.",
+        "PUSH EQ. Its lamp lights.",
+        "TURN a small knob to pick the frequency.",
+        "TURN HF, MF or LF for the level.",
+        "PUSH BELL for a peak, not a shelf.",
+        "LISTEN: the tone changes."
+      ]
+    }
+  ]
+}
