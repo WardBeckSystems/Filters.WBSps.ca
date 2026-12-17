@@ -9,7 +9,7 @@
 | **M462A Equalizer Module** | HF, SWEPT MID AND LF, WITH OPAMP SAT | [#filters-2](https://xtm.wbsps.ca/#filters-2) | [M462A](https://github.com/WardBeckSystems/MODULES.FILTERS.M462A-Equalizer-Module) | [wbs-m462a](https://github.com/WardBeckSystems/MODULES.FILTERS.M462A-Equalizer-Module/tree/main/SOFTWARE/plugin/src) |
 | **M462B Parametric EQ** | FOUR SWEPT BANDS: HF, HMF, LMF AND LF | [#filters-2](https://xtm.wbsps.ca/#filters-2) | [M462B](https://github.com/WardBeckSystems/MODULES.FILTERS.M462B-Equalizer-Module) | [wbs-m462b](https://github.com/WardBeckSystems/MODULES.FILTERS.M462B-Equalizer-Module/tree/main/SOFTWARE/plugin/src) |
 | **M402B Effects Equalizer** | HF, PRES AND LF, WITH LF CUT | [#filters-3](https://xtm.wbsps.ca/#filters-3) | [M402B](https://github.com/WardBeckSystems/MODULES.FILTERS.M402B-Effects-Equalizer) | [wbs-m402b](https://github.com/WardBeckSystems/MODULES.FILTERS.M402B-Effects-Equalizer/tree/main/SOFTWARE/plugin/src) |
-| **M401 Noise Suppressor** | SPECTRAL NOISE REDUCTION AND HUM FILTER | [#filters-3](https://xtm.wbsps.ca/#filters-3) | new; from [M401](https://github.com/WardBeckSystems/MODULES.METER.M401-Noise-Suppressor) | [wbs-inserts](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/blob/main/inserts/src/m466s.rs) |
+| **M401 Noise Suppressor** | SPECTRAL NOISE REDUCTION AND HUM FILTER | [#filters](https://xtm.wbsps.ca/#filters) | new; from [M401](https://github.com/WardBeckSystems/MODULES.METER.M401-Noise-Suppressor) | [wbs-inserts](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/blob/main/inserts/src/m466s.rs) |
 <!-- /made:top -->
 
 The FILTERS bucket of the Ward-Beck XTM. It holds the Ward-Beck cut filters, equalisers and a noise reduction, as
@@ -47,6 +47,14 @@ inserts on the inputs of the router.
 <!-- made:bucket -->
 <img src="docs/bucket.png" alt="The whole bucket: FILTERS in the XTM" width="100%">
 <!-- /made:bucket -->
+
+## Its board
+
+<!-- made:board -->
+Hold the model number M464 for 0.6 s: the board opens.
+
+<img src="docs/pcb.png" alt="The board: IN, GUIDE, CIRCUIT, SETTINGS, OUT" width="100%">
+<!-- /made:board -->
 
 ## How to use
 
