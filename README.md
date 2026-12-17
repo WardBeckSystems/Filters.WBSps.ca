@@ -1,5 +1,17 @@
 # Filters.WBSps.ca: the FILTERS bucket
 
+<!-- made:top -->
+| Module | What it does | Live module | Archive document | Core code |
+|---|---|---|---|---|
+| **M464 High Pass Low Pass Filter** | CUTS THE LOWS AND THE HIGHS | [#filters](https://xtm.wbsps.ca/#filters) | [M464](https://github.com/WardBeckSystems/MODULES.FILTERS.M464-High-Pass-Low-Pass-Filter) | [wbs-m464](https://github.com/WardBeckSystems/MODULES.FILTERS.M464-High-Pass-Low-Pass-Filter/tree/main/SOFTWARE/plugin/src) |
+| **M462 Equalizer** | HF, MF AND LF EQUALIZER | [#filters](https://xtm.wbsps.ca/#filters) | [M462](https://github.com/WardBeckSystems/MODULES.FILTERS.M462-Equalizer-Module) | [wbs-m462](https://github.com/WardBeckSystems/MODULES.FILTERS.M462-Equalizer-Module/tree/main/SOFTWARE/plugin/src) |
+| **M404 Hi-Lo Pass Equalizer** | LF CUT AND HF CUT, OR ONE ALONE | [#filters-2](https://xtm.wbsps.ca/#filters-2) | [M404](https://github.com/WardBeckSystems/MODULES.FILTERS.M404-Equalizer) | [wbs-m404](https://github.com/WardBeckSystems/MODULES.FILTERS.M404-Equalizer/tree/main/SOFTWARE/plugin/src) |
+| **M462A Equalizer Module** | HF, SWEPT MID AND LF, WITH OPAMP SAT | [#filters-2](https://xtm.wbsps.ca/#filters-2) | [M462A](https://github.com/WardBeckSystems/MODULES.FILTERS.M462A-Equalizer-Module) | [wbs-m462a](https://github.com/WardBeckSystems/MODULES.FILTERS.M462A-Equalizer-Module/tree/main/SOFTWARE/plugin/src) |
+| **M462B Parametric EQ** | FOUR SWEPT BANDS: HF, HMF, LMF AND LF | [#filters-2](https://xtm.wbsps.ca/#filters-2) | [M462B](https://github.com/WardBeckSystems/MODULES.FILTERS.M462B-Equalizer-Module) | [wbs-m462b](https://github.com/WardBeckSystems/MODULES.FILTERS.M462B-Equalizer-Module/tree/main/SOFTWARE/plugin/src) |
+| **M402B Effects Equalizer** | HF, PRES AND LF, WITH LF CUT | [#filters-3](https://xtm.wbsps.ca/#filters-3) | [M402B](https://github.com/WardBeckSystems/MODULES.FILTERS.M402B-Effects-Equalizer) | [wbs-m402b](https://github.com/WardBeckSystems/MODULES.FILTERS.M402B-Effects-Equalizer/tree/main/SOFTWARE/plugin/src) |
+| **M401 Noise Suppressor** | SPECTRAL NOISE REDUCTION AND HUM FILTER | [#filters-3](https://xtm.wbsps.ca/#filters-3) | new; from [M401](https://github.com/WardBeckSystems/MODULES.METER.M401-Noise-Suppressor) | [wbs-inserts](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/blob/main/inserts/src/m466s.rs) |
+<!-- /made:top -->
+
 The FILTERS bucket of the Ward-Beck XTM. It holds the Ward-Beck cut filters, equalisers and a noise reduction, as
 inserts on the inputs of the router.
 
@@ -18,23 +30,99 @@ inserts on the inputs of the router.
 | **M402B** | Effects Equalizer (1970\|3) | HF, PRES on five frequencies, LF on four or OFF, LF CUT |
 | **M466S** | Noise Reduction (face: M401 NOISE SUPPRESSOR) | REDUCTION, THLD, NR, RLS, LEARN, ADAPT, SMOOTH, HUM 50 / 60, a square VU |
 
-## Buckets
+## Front
 
-| Bucket | Modules |
-|---|---|
-| 1 | Four pairs M464 + M462, then two M466S |
-| 2 | Four pairs M404 + M462A, then two M462B |
-| 3 | Four pairs M404 + M402B, then two M466S |
+<!-- made:front -->
+<img src="docs/front.png" alt="The front of the M464 High Pass Low Pass Filter" height="420">
+<img src="docs/front-m462.png" alt="The front of the M462 Equalizer" height="420">
+<img src="docs/front-m404.png" alt="The front of the M404 Hi-Lo Pass Equalizer" height="420">
+<img src="docs/front-m462a.png" alt="The front of the M462A Equalizer Module" height="420">
+<img src="docs/front-m462b.png" alt="The front of the M462B Parametric EQ" height="420">
+<img src="docs/front-m402b.png" alt="The front of the M402B Effects Equalizer" height="420">
+<img src="docs/front-m401.png" alt="The front of the M401 Noise Suppressor" height="420">
+<!-- /made:front -->
 
-## The faces
+## In its bucket
 
-- The M464 and the M404 come from the hole traces and the drawings of their repos.
-- The M462, M462A and M462B copy their VST3 / CLAP faces. A square elbow wire goes from the frequency of each band
-  to its gain knob. The name of the band is in the wire, at the 0 of the gain knob. The gains
-  are on the right. The Qs are below their frequencies.
-- The M402B follows the 400-series style guide: concentric switches with a winged frequency ring.
+<!-- made:bucket -->
+<img src="docs/bucket.png" alt="The whole bucket: FILTERS in the XTM" width="100%">
+<!-- /made:bucket -->
 
 ## How to use
+
+<!-- made:use -->
+Open the XTM at [#filters](https://xtm.wbsps.ca/#filters), [#filters-2](https://xtm.wbsps.ca/#filters-2) and [#filters-3](https://xtm.wbsps.ca/#filters-3). The [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) must run on the same computer.
+
+**M464 High Pass Low Pass Filter**
+
+1. PUSH the bottom screw to open RECEIVER.
+2. PICK the source at RECEIVER.
+3. PUSH LF until its lamp lights.
+4. TURN the green knob to cut more lows.
+5. PUSH HF until its lamp lights.
+6. TURN the red knob to cut more highs.
+7. LISTEN: rumble and hiss go.
+
+**M462 Equalizer**
+
+1. PUSH the bottom screw to open RECEIVER.
+2. PICK the source at RECEIVER.
+3. PUSH EQ until its lamp lights.
+4. TURN a small knob to pick the frequency.
+5. TURN HF, MF or LF for the level.
+6. PUSH BELL for a peak, not a shelf.
+7. LISTEN: the tone changes.
+
+**M404 Hi-Lo Pass Equalizer**
+
+1. PUSH the bottom screw to open RECEIVER.
+2. PICK the source at RECEIVER.
+3. PUSH EQ until its lamp lights.
+4. SET the middle knob to BOTH.
+5. TURN LF CUT to cut the lows.
+6. TURN HF CUT to cut the highs.
+7. LISTEN: the lows and highs go.
+
+**M462A Equalizer Module**
+
+1. PUSH the bottom screw to open RECEIVER.
+2. PICK the source at RECEIVER.
+3. PUSH EQ until its lamp lights.
+4. TURN the left yellow knob for MID frequency.
+5. TURN HF, MID or LF for the level.
+6. TURN Q to make MID narrow or wide.
+7. LISTEN: the tone changes.
+
+**M462B Parametric EQ**
+
+1. PUSH the bottom screw to open RECEIVER.
+2. PICK the source at RECEIVER.
+3. PUSH EQ until its lamp lights.
+4. TURN a left knob to pick the frequency.
+5. TURN the right knob for the level.
+6. TURN Q to make HMF or LMF narrow.
+7. LISTEN: the tone changes.
+
+**M402B Effects Equalizer**
+
+1. PUSH the bottom screw to open RECEIVER.
+2. PICK the source at RECEIVER.
+3. TURN the outer ring to pick the frequency.
+4. TURN HF, PRES or LF for the level.
+5. PUSH the LF key to cut the lows.
+6. WATCH its lamp light.
+7. LISTEN: the tone changes.
+
+**M401 Noise Suppressor**
+
+1. PUSH the bottom screw to open RECEIVER.
+2. PICK the source at RECEIVER.
+3. PUSH LEARN while only the noise plays.
+4. PUSH LEARN again to use what it learned.
+5. TURN REDUCTION to take away more noise.
+6. PUSH HUM if you hear mains hum.
+7. LISTEN: the noise drops. 6 and 12 light.
+<!-- /made:use -->
 
 The guide of each module is in [module.json](module.json). The output of one module can be the source of the next one:
 pick it at RECEIVER. An M404, M462, M462A, M462B or M402B with each gain at 0 and each cut at OFF is ready: turn one knob
@@ -55,7 +143,75 @@ and listen.
 Rest the pointer on a control to see its `/api/racks` call. Without the Tap, the modules show idle, with a note that
 they need the Tap.
 
+## Ins and outs
+
+<!-- made:io -->
+| Module |  | Flow | Channels | Rate |
+|---|---|---|---|---|
+| M464 | in | any MXL flow (RECEIVER) | 1 … 64 | the rate of the flow |
+| M464 | out | `wbs-rack-m464`, named `<source>.Filtered` | as the input | as the input |
+| M462 | in | any MXL flow (RECEIVER) | 1 … 64 | the rate of the flow |
+| M462 | out | `wbs-rack-m462`, named `<source>.Equalized` | as the input | as the input |
+| M404 | in | any MXL flow (RECEIVER) | 1 … 64 | the rate of the flow |
+| M404 | out | `wbs-rack-m404`, named `<source>.Filtered` | as the input | as the input |
+| M462A | in | any MXL flow (RECEIVER) | 1 … 64 | the rate of the flow |
+| M462A | out | `wbs-rack-m462a`, named `<source>.Equalized` | as the input | as the input |
+| M462B | in | any MXL flow (RECEIVER) | 1 … 64 | the rate of the flow |
+| M462B | out | `wbs-rack-m462b`, named `<source>.Equalized` | as the input | as the input |
+| M402B | in | any MXL flow (RECEIVER) | 1 … 64 | the rate of the flow |
+| M402B | out | `wbs-rack-m402b`, named `<source>.Equalized` | as the input | as the input |
+| M466S | in | any MXL flow (RECEIVER) | 1 … 64 | the rate of the flow |
+| M466S | out | `wbs-rack-m466s`, named `<source>.Denoised` | as the input | as the input |
+
+Control by a protocol: each line of [Parameters](#parameters) has the same path in NMOS IS-12, NMOS IS-07 (a tally), Ember+ and SMPTE ST 2138. By RPC, `racks/m464/lf` is `GetRacksM464Lf` and `SetRacksM464Lf`.
+<!-- /made:io -->
+
 ## API
+
+<!-- made:api -->
+The Tap answers on `http://localhost:8467`. The inserts of this repo (`M464`, `M462`, `M404`, `M462A`, `M462B`, `M402B` and `M466S`) share one route; the example is the M464.
+
+**`GET /api/racks`** gives each insert that runs: `{ "modules": […], "racks": { "<id>": { … } }, "max_channels": 64 }`. One entry of `racks`:
+
+```json
+{
+  "id": "M464",
+  "module": "M464",
+  "on": true,
+  "source": "wbs-flow-ref-tone",
+  "source_label": "Ward-Beck POD-33 Precision Tone Flow (Float32 5.1)",
+  "keyed": false,
+  "key": "",
+  "key_label": "",
+  "key_dbfs": [],
+  "key_db": 0,
+  "channels": 6,
+  "rate": 48000,
+  "settings": {
+    "lf_in": false,
+    "lf": 3,
+    "hf_in": false,
+    "hf": 8,
+    "lf_hz": 100,
+    "hf_hz": 10000,
+    "pre_gain_db": 0,
+    "pre_drive": 0,
+    "…": "2 more keys"
+  },
+  "…": "7 more keys",
+  "in_dbfs": ["…"],
+  "out_dbfs": ["…"]
+}
+```
+
+**`POST /api/racks`** changes one module. The answer is its entry of `racks`.
+
+```sh
+curl -s localhost:8467/api/racks -d '{"id":"M464","source":"wbs-flow-ref-tone"}'   # the source
+curl -s localhost:8467/api/racks -d '{"id":"M464","settings":{"lf":3}}'
+curl -s localhost:8467/api/racks -d '{"id":"M464","on":false}'   # out: straight through
+```
+<!-- /made:api -->
 
 The XTM's `src/modules/insert-rack.ts` sends the calls. This repo holds only the faces.
 
@@ -64,7 +220,436 @@ GET  /api/racks    {modules, racks}
 POST /api/racks    the settings of one module (see src/audio/engine/racks.ts in the XTM)
 ```
 
+## Parameters
+
+<!-- made:params -->
+<details>
+<summary>M464: 11 parameters</summary>
+
+| Path | Label | Kind | Range | Unit | Step |  |
+|---|---|---|---|---|---|---|
+| `racks/m464/on` | M464 · IN | bool | true, false | – | – | get, set |
+| `racks/m464/lf_in` | M464 · LF IN | bool | true, false | – | – | get, set |
+| `racks/m464/lf` | M464 · LF | number | 0 … 10 | – | – | get, set |
+| `racks/m464/hf_in` | M464 · HF IN | bool | true, false | – | – | get, set |
+| `racks/m464/hf` | M464 · HF | number | 0 … 10 | – | – | get, set |
+| `racks/m464/lf_hz` | M464 · LF HZ | number | – | – | – | get, set |
+| `racks/m464/hf_hz` | M464 · HF HZ | number | – | – | – | get, set |
+| `racks/m464/pre_gain_db` | M464 · PRE GAIN | number | −20 … 40 | dB | 0.5 | get, set |
+| `racks/m464/pre_drive` | M464 · PRE DRIVE | number | 0 … 100 | % | 1 | get, set |
+| `racks/m464/out_drive` | M464 · OUT DRIVE | number | 0 … 100 | % | 1 | get, set |
+| `racks/m464/out_db` | M464 · OUT | number | −20 … 20 | dB | 0.5 | get, set |
+
+</details>
+
+<details>
+<summary>M462: 15 parameters</summary>
+
+| Path | Label | Kind | Range | Unit | Step |  |
+|---|---|---|---|---|---|---|
+| `racks/m462/on` | M462 · IN | bool | true, false | – | – | get, set |
+| `racks/m462/eq_in` | M462 · EQ IN | bool | true, false | – | – | get, set |
+| `racks/m462/lf_bell` | M462 · LF BELL | bool | true, false | – | – | get, set |
+| `racks/m462/lf_hz` | M462 · LF HZ | number | 25 … 400 | – | – | get, set |
+| `racks/m462/lf_gain_db` | M462 · LF GAIN DB | number | −15 … 15 | – | – | get, set |
+| `racks/m462/mf_q_high` | M462 · MF Q HIGH | bool | true, false | – | – | get, set |
+| `racks/m462/mf_hz` | M462 · MF HZ | number | 400 … 5400 | – | – | get, set |
+| `racks/m462/mf_gain_db` | M462 · MF GAIN DB | number | −15 … 15 | – | – | get, set |
+| `racks/m462/hf_bell` | M462 · HF BELL | bool | true, false | – | – | get, set |
+| `racks/m462/hf_hz` | M462 · HF HZ | number | 1600 … 24000 | – | – | get, set |
+| `racks/m462/hf_gain_db` | M462 · HF GAIN DB | number | −15 … 15 | – | – | get, set |
+| `racks/m462/pre_gain_db` | M462 · PRE GAIN | number | −20 … 40 | dB | 0.5 | get, set |
+| `racks/m462/pre_drive` | M462 · PRE DRIVE | number | 0 … 100 | % | 1 | get, set |
+| `racks/m462/out_drive` | M462 · OUT DRIVE | number | 0 … 100 | % | 1 | get, set |
+| `racks/m462/out_db` | M462 · OUT | number | −20 … 20 | dB | 0.5 | get, set |
+
+</details>
+
+<details>
+<summary>M404: 10 parameters</summary>
+
+| Path | Label | Kind | Range | Unit | Step |  |
+|---|---|---|---|---|---|---|
+| `racks/m404/on` | M404 · IN | bool | true, false | – | – | get, set |
+| `racks/m404/eq_on` | M404 · EQ ON | bool | true, false | – | – | get, set |
+| `racks/m404/lf` | M404 · LF | number | 0 … 10 | – | – | get, set |
+| `racks/m404/hf` | M404 · HF | number | 0 … 10 | – | – | get, set |
+| `racks/m404/lf_hz` | M404 · LF HZ | number | – | – | – | get, set |
+| `racks/m404/hf_hz` | M404 · HF HZ | number | – | – | – | get, set |
+| `racks/m404/pre_gain_db` | M404 · PRE GAIN | number | −20 … 40 | dB | 0.5 | get, set |
+| `racks/m404/pre_drive` | M404 · PRE DRIVE | number | 0 … 100 | % | 1 | get, set |
+| `racks/m404/out_drive` | M404 · OUT DRIVE | number | 0 … 100 | % | 1 | get, set |
+| `racks/m404/out_db` | M404 · OUT | number | −20 … 20 | dB | 0.5 | get, set |
+
+</details>
+
+<details>
+<summary>M462A: 15 parameters</summary>
+
+| Path | Label | Kind | Range | Unit | Step |  |
+|---|---|---|---|---|---|---|
+| `racks/m462a/on` | M462A · IN | bool | true, false | – | – | get, set |
+| `racks/m462a/eq_in` | M462A · EQ IN | bool | true, false | – | – | get, set |
+| `racks/m462a/lf_gain_db` | M462A · LF GAIN DB | number | −14 … 14 | – | – | get, set |
+| `racks/m462a/lf_150` | M462A · LF 150 | bool | true, false | – | – | get, set |
+| `racks/m462a/lf_shelf` | M462A · LF SHELF | bool | true, false | – | – | get, set |
+| `racks/m462a/mid_hz` | M462A · MID HZ | number | 200 … 7000 | – | – | get, set |
+| `racks/m462a/mid_q` | M462A · MID Q | number | 0.6 … 2.5 | – | – | get, set |
+| `racks/m462a/mid_gain_db` | M462A · MID GAIN DB | number | −14 … 14 | – | – | get, set |
+| `racks/m462a/hf_gain_db` | M462A · HF GAIN DB | number | −14 … 14 | – | – | get, set |
+| `racks/m462a/hf_10k` | M462A · HF 10K | bool | true, false | – | – | get, set |
+| `racks/m462a/drive_pct` | M462A · DRIVE PCT | number | 0 … 100 | – | – | get, set |
+| `racks/m462a/pre_gain_db` | M462A · PRE GAIN | number | −20 … 40 | dB | 0.5 | get, set |
+| `racks/m462a/pre_drive` | M462A · PRE DRIVE | number | 0 … 100 | % | 1 | get, set |
+| `racks/m462a/out_drive` | M462A · OUT DRIVE | number | 0 … 100 | % | 1 | get, set |
+| `racks/m462a/out_db` | M462A · OUT | number | −20 … 20 | dB | 0.5 | get, set |
+
+</details>
+
+<details>
+<summary>M462B: 16 parameters</summary>
+
+| Path | Label | Kind | Range | Unit | Step |  |
+|---|---|---|---|---|---|---|
+| `racks/m462b/on` | M462B · IN | bool | true, false | – | – | get, set |
+| `racks/m462b/eq_in` | M462B · EQ IN | bool | true, false | – | – | get, set |
+| `racks/m462b/lf_hz` | M462B · LF HZ | number | 30 … 400 | – | – | get, set |
+| `racks/m462b/lf_gain_db` | M462B · LF GAIN DB | number | −14 … 14 | – | – | get, set |
+| `racks/m462b/lmf_hz` | M462B · LMF HZ | number | 150 … 2000 | – | – | get, set |
+| `racks/m462b/lmf_q` | M462B · LMF Q | number | 0.5 … 3 | – | – | get, set |
+| `racks/m462b/lmf_gain_db` | M462B · LMF GAIN DB | number | −14 … 14 | – | – | get, set |
+| `racks/m462b/hmf_hz` | M462B · HMF HZ | number | 800 … 8000 | – | – | get, set |
+| `racks/m462b/hmf_q` | M462B · HMF Q | number | 0.5 … 3 | – | – | get, set |
+| `racks/m462b/hmf_gain_db` | M462B · HMF GAIN DB | number | −14 … 14 | – | – | get, set |
+| `racks/m462b/hf_hz` | M462B · HF HZ | number | 3000 … 16000 | – | – | get, set |
+| `racks/m462b/hf_gain_db` | M462B · HF GAIN DB | number | −14 … 14 | – | – | get, set |
+| `racks/m462b/pre_gain_db` | M462B · PRE GAIN | number | −20 … 40 | dB | 0.5 | get, set |
+| `racks/m462b/pre_drive` | M462B · PRE DRIVE | number | 0 … 100 | % | 1 | get, set |
+| `racks/m462b/out_drive` | M462B · OUT DRIVE | number | 0 … 100 | % | 1 | get, set |
+| `racks/m462b/out_db` | M462B · OUT | number | −20 … 20 | dB | 0.5 | get, set |
+
+</details>
+
+<details>
+<summary>M402B: 16 parameters</summary>
+
+| Path | Label | Kind | Range | Unit | Step |  |
+|---|---|---|---|---|---|---|
+| `racks/m402b/on` | M402B · IN | bool | true, false | – | – | get, set |
+| `racks/m402b/hf` | M402B · HF | number | 0 … 10 | – | – | get, set |
+| `racks/m402b/pres` | M402B · PRES | number | 0 … 10 | – | – | get, set |
+| `racks/m402b/pres_f` | M402B · PRES F | number | 0 … 4 | – | – | get, set |
+| `racks/m402b/lf` | M402B · LF | number | 0 … 10 | – | – | get, set |
+| `racks/m402b/lf_f` | M402B · LF F | number | 0 … 4 | – | – | get, set |
+| `racks/m402b/lf_cut` | M402B · LF CUT | bool | true, false | – | – | get, set |
+| `racks/m402b/hf_db` | M402B · HF DB | number | – | – | – | get, set |
+| `racks/m402b/pres_db` | M402B · PRES DB | number | – | – | – | get, set |
+| `racks/m402b/pres_hz` | M402B · PRES HZ | number | – | – | – | get, set |
+| `racks/m402b/lf_db` | M402B · LF DB | number | – | – | – | get, set |
+| `racks/m402b/lf_hz` | M402B · LF HZ | number | – | – | – | get, set |
+| `racks/m402b/pre_gain_db` | M402B · PRE GAIN | number | −20 … 40 | dB | 0.5 | get, set |
+| `racks/m402b/pre_drive` | M402B · PRE DRIVE | number | 0 … 100 | % | 1 | get, set |
+| `racks/m402b/out_drive` | M402B · OUT DRIVE | number | 0 … 100 | % | 1 | get, set |
+| `racks/m402b/out_db` | M402B · OUT | number | −20 … 20 | dB | 0.5 | get, set |
+
+</details>
+
+<details>
+<summary>M466S: 15 parameters</summary>
+
+| Path | Label | Kind | Range | Unit | Step |  |
+|---|---|---|---|---|---|---|
+| `racks/m466s/on` | M466S · IN | bool | true, false | – | – | get, set |
+| `racks/m466s/insert` | M466S · INSERT | bool | true, false | – | – | get, set |
+| `racks/m466s/nr` | M466S · NR | bool | true, false | – | – | get, set |
+| `racks/m466s/learn` | M466S · LEARN | bool | true, false | – | – | get, set |
+| `racks/m466s/adapt` | M466S · ADAPT | bool | true, false | – | – | get, set |
+| `racks/m466s/hum` | M466S · HUM | bool | true, false | – | – | get, set |
+| `racks/m466s/hum60` | M466S · HUM60 | bool | true, false | – | – | get, set |
+| `racks/m466s/reduction_db` | M466S · REDUCTION DB | number | 0 … 40 | – | – | get, set |
+| `racks/m466s/thld_db` | M466S · THLD DB | number | −10 … 20 | – | – | get, set |
+| `racks/m466s/smooth` | M466S · SMOOTH | number | 0 … 100 | – | – | get, set |
+| `racks/m466s/rls_ms` | M466S · RLS MS | number | 10 … 1000 | – | – | get, set |
+| `racks/m466s/pre_gain_db` | M466S · PRE GAIN | number | −20 … 40 | dB | 0.5 | get, set |
+| `racks/m466s/pre_drive` | M466S · PRE DRIVE | number | 0 … 100 | % | 1 | get, set |
+| `racks/m466s/out_drive` | M466S · OUT DRIVE | number | 0 … 100 | % | 1 | get, set |
+| `racks/m466s/out_db` | M466S · OUT | number | −20 … 20 | dB | 0.5 | get, set |
+
+</details>
+
+The same names, without `racks/<id>/`, are the keys of `settings` in `POST /api/racks` (`on` is beside them). A range that is not here is not stated by the registry; the DSP refuses a value that is out of its range and says why.
+
+All of them, with their values now: `GET /api/params`.
+<!-- /made:params -->
+
+## Hooks and handles
+
+<!-- made:hooks -->
+### DSP and engine
+
+Crate [`wbs-m464`](https://github.com/WardBeckSystems/MODULES.FILTERS.M464-High-Pass-Low-Pass-Filter/tree/main/SOFTWARE/plugin/src). The code states no latency.
+
+| Public item | What it does |
+|---|---|
+| `const LF_HZ: [f32; 11] = [27.0, 45.0, 70.0, 100.0, 150.0, 220.0, 330.0 …` (`dsp`) | SW1, LOW FREQUENCY CUT positions (Hz), as engraved on the panel. |
+| `const HF_HZ: [f32; 11] = [500.0, 1000.0, 2000.0, 3000.0, 4000.0, 5000.0 …` (`dsp`) | SW2, HIGH FREQUENCY CUT positions (Hz). |
+| `struct Settings` (`dsp`) | – |
+| `struct M464` (`dsp`) | – |
+| `fn new(sample_rate: f32) -> Self` (`dsp`, `M464`) | – |
+| `fn set_sample_rate(&mut self, r: f32)` (`dsp`, `M464`) | – |
+| `fn reset(&mut self)` (`dsp`, `M464`) | – |
+| `fn settings(&self) -> Settings` (`dsp`, `M464`) | – |
+| `fn set(&mut self, s: Settings)` (`dsp`, `M464`) | – |
+| `fn process(&mut self, chans: &mut [&mut [f32]])` (`dsp`, `M464`) | – |
+| `fn response_db(&self, hz: f32) -> f32` (`dsp`, `M464`) | The overall response in dB at `hz` with the current settings. |
+| `const MAX_CH: usize = 8` (`filter`) | – |
+| `enum Kind` (`filter`) | – |
+| `struct Cut` (`filter`) | – |
+| `fn new(kind: Kind, hz: f32, rate: f32) -> Self` (`filter`, `Cut`) | – |
+| `fn set(&mut self, kind: Kind, hz: f32, rate: f32)` (`filter`, `Cut`) | Corner `hz` (-3 dB), kept below Nyquist. |
+| `fn reset(&mut self)` (`filter`, `Cut`) | – |
+| `fn run(&mut self, ch: usize, x: f32) -> f32` (`filter`, `Cut`) | – |
+| `fn ok(&mut self)` (`filter`, `Cut`) | Flush denormals and any blow-up once per block. |
+| `fn response_db(&self, hz: f32, rate: f32) -> f32` (`filter`, `Cut`) | Magnitude in dB at `hz` (for tests and for drawing the curve). |
+
+Crate [`wbs-m462`](https://github.com/WardBeckSystems/MODULES.FILTERS.M462-Equalizer-Module/tree/main/SOFTWARE/plugin/src). The code states no latency.
+
+| Public item | What it does |
+|---|---|
+| `struct Settings` (`dsp`) | – |
+| `struct M462` (`dsp`) | – |
+| `fn new(sample_rate: f32) -> Self` (`dsp`, `M462`) | – |
+| `fn set_sample_rate(&mut self, r: f32)` (`dsp`, `M462`) | – |
+| `fn reset(&mut self)` (`dsp`, `M462`) | – |
+| `fn settings(&self) -> Settings` (`dsp`, `M462`) | – |
+| `fn set(&mut self, s: Settings)` (`dsp`, `M462`) | – |
+| `fn process(&mut self, chans: &mut [&mut [f32]])` (`dsp`, `M462`) | – |
+| `const MAX_CH: usize = 16` (`eq`) | – |
+| `enum Shape` (`eq`) | – |
+| `struct Section` (`eq`) | One EQ section on every channel. |
+| `fn set(&mut self, shape: Shape, hz: f32, q: f32, gain_db: f32, rate: f32)` (`eq`, `Section`) | RBJ cookbook coefficients; `q` is the bell's Q (shelves use slope 1). |
+| `fn run(&mut self, ch: usize, x: f32) -> f32` (`eq`, `Section`) | Transposed direct form II, one sample on channel `ch`. |
+| `fn reset(&mut self)` (`eq`, `Section`) | – |
+| `fn ok(&mut self)` (`eq`, `Section`) | – |
+| `fn saturate(x: f32, drive_pct: f32) -> f32` (`eq`) | The 4-126 op-amp front end: unity at low level, rounding off as it is driven (0 … 100 %). |
+
+Crate [`wbs-m404`](https://github.com/WardBeckSystems/MODULES.FILTERS.M404-Equalizer/tree/main/SOFTWARE/plugin/src). The code states no latency.
+
+| Public item | What it does |
+|---|---|
+| `const LF_HZ: [f32; 11] = [0.0, 70.0, 100.0, 150.0, 250.0, 500.0, 1000.0 …` (`dsp`) | LOW FREQUENCY CUT (high pass) positions; position 0 is OFF. |
+| `const HF_HZ: [f32; 11] = [500.0, 1000.0, 2000.0, 3000.0, 4000.0, 5000.0 …` (`dsp`) | HIGH FREQUENCY CUT (low pass) positions; position 10 is OFF. |
+| `const LF_OFF: usize = 0` (`dsp`) | – |
+| `const HF_OFF: usize = 10` (`dsp`) | – |
+| `enum Mode` (`dsp`) | The selector: which sections are in. |
+| `struct Settings` (`dsp`) | – |
+| `struct M404` (`dsp`) | – |
+| `fn new(sample_rate: f32) -> Self` (`dsp`, `M404`) | – |
+| `fn set_sample_rate(&mut self, r: f32)` (`dsp`, `M404`) | – |
+| `fn reset(&mut self)` (`dsp`, `M404`) | – |
+| `fn settings(&self) -> Settings` (`dsp`, `M404`) | – |
+| `fn set(&mut self, s: Settings)` (`dsp`, `M404`) | – |
+| `fn active(&self) -> (bool, bool)` (`dsp`, `M404`) | (LF cut in, HF cut in) with the current switches. |
+| `fn process(&mut self, chans: &mut [&mut [f32]])` (`dsp`, `M404`) | – |
+| `fn response_db(&self, hz: f32) -> f32` (`dsp`, `M404`) | – |
+| `const MAX_CH: usize = 8` (`filter`) | – |
+| `enum Kind` (`filter`) | – |
+| `struct Cut` (`filter`) | – |
+| `fn new(kind: Kind, hz: f32, rate: f32) -> Self` (`filter`, `Cut`) | – |
+| `fn set(&mut self, kind: Kind, hz: f32, rate: f32)` (`filter`, `Cut`) | Corner `hz` (-3 dB), kept below Nyquist. |
+| `fn reset(&mut self)` (`filter`, `Cut`) | – |
+| `fn run(&mut self, ch: usize, x: f32) -> f32` (`filter`, `Cut`) | – |
+| `fn ok(&mut self)` (`filter`, `Cut`) | Flush denormals and any blow-up once per block. |
+| `fn response_db(&self, hz: f32, rate: f32) -> f32` (`filter`, `Cut`) | Magnitude in dB at `hz` (for tests and for drawing the curve). |
+
+Crate [`wbs-m462a`](https://github.com/WardBeckSystems/MODULES.FILTERS.M462A-Equalizer-Module/tree/main/SOFTWARE/plugin/src). The code states no latency.
+
+| Public item | What it does |
+|---|---|
+| `struct Settings` (`dsp`) | – |
+| `struct M462A` (`dsp`) | – |
+| `fn new(sample_rate: f32) -> Self` (`dsp`, `M462A`) | – |
+| `fn set_sample_rate(&mut self, r: f32)` (`dsp`, `M462A`) | – |
+| `fn reset(&mut self)` (`dsp`, `M462A`) | – |
+| `fn settings(&self) -> Settings` (`dsp`, `M462A`) | – |
+| `fn set(&mut self, s: Settings)` (`dsp`, `M462A`) | – |
+| `fn process(&mut self, chans: &mut [&mut [f32]])` (`dsp`, `M462A`) | – |
+| `const MAX_CH: usize = 16` (`eq`) | – |
+| `enum Shape` (`eq`) | – |
+| `struct Section` (`eq`) | One EQ section on every channel. |
+| `fn set(&mut self, shape: Shape, hz: f32, q: f32, gain_db: f32, rate: f32)` (`eq`, `Section`) | RBJ cookbook coefficients; `q` is the bell's Q (shelves use slope 1). |
+| `fn run(&mut self, ch: usize, x: f32) -> f32` (`eq`, `Section`) | Transposed direct form II, one sample on channel `ch`. |
+| `fn reset(&mut self)` (`eq`, `Section`) | – |
+| `fn ok(&mut self)` (`eq`, `Section`) | – |
+| `fn saturate(x: f32, drive_pct: f32) -> f32` (`eq`) | The 4-126 op-amp front end: unity at low level, rounding off as it is driven (0 … 100 %). |
+
+Crate [`wbs-m462b`](https://github.com/WardBeckSystems/MODULES.FILTERS.M462B-Equalizer-Module/tree/main/SOFTWARE/plugin/src). The code states no latency.
+
+| Public item | What it does |
+|---|---|
+| `struct Settings` (`dsp`) | – |
+| `struct M462B` (`dsp`) | – |
+| `fn new(sample_rate: f32) -> Self` (`dsp`, `M462B`) | – |
+| `fn set_sample_rate(&mut self, r: f32)` (`dsp`, `M462B`) | – |
+| `fn reset(&mut self)` (`dsp`, `M462B`) | – |
+| `fn settings(&self) -> Settings` (`dsp`, `M462B`) | – |
+| `fn set(&mut self, s: Settings)` (`dsp`, `M462B`) | – |
+| `fn process(&mut self, chans: &mut [&mut [f32]])` (`dsp`, `M462B`) | – |
+| `const MAX_CH: usize = 16` (`eq`) | – |
+| `enum Shape` (`eq`) | – |
+| `struct Section` (`eq`) | One EQ section on every channel. |
+| `fn set(&mut self, shape: Shape, hz: f32, q: f32, gain_db: f32, rate: f32)` (`eq`, `Section`) | RBJ cookbook coefficients; `q` is the bell's Q (shelves use slope 1). |
+| `fn run(&mut self, ch: usize, x: f32) -> f32` (`eq`, `Section`) | Transposed direct form II, one sample on channel `ch`. |
+| `fn reset(&mut self)` (`eq`, `Section`) | – |
+| `fn ok(&mut self)` (`eq`, `Section`) | – |
+| `fn saturate(x: f32, drive_pct: f32) -> f32` (`eq`) | The 4-126 op-amp front end: unity at low level, rounding off as it is driven (0 … 100 %). |
+
+Crate [`wbs-m402b`](https://github.com/WardBeckSystems/MODULES.FILTERS.M402B-Effects-Equalizer/tree/main/SOFTWARE/plugin/src). The code states no latency.
+
+<details>
+<summary>25 public items</summary>
+
+| Public item | What it does |
+|---|---|
+| `const HF_LF_DB: [f32; 11] = [10.0, 8.0, 6.0, 4.0, 2.0, 0.0, -3.0, -6.0 …` (`dsp`) | HF and LF switch positions, left to right: their dB (boost to the left of 0, cut to the right) |
+| `const PRES_DB: [f32; 11] = [10.0, 8.0, 6.0, 4.0, 2.0, 0.0, -2.0, -4.0, -6.0 …` (`dsp`) | PRES switch positions, left to right |
+| `const PRES_HZ: [f32; 5] = [5000.0, 3400.0, 2500.0, 1400.0, 700.0]` (`dsp`) | PRES bar knob, clockwise |
+| `const LF_HZ: [f32; 4] = [250.0, 150.0, 100.0, 70.0]` (`dsp`) | LF bar knob, clockwise; the fifth position is OFF |
+| `const LF_OFF: usize = 4` (`dsp`) | – |
+| `const HF_HZ: f32 = 5000.0` (`dsp`) | the HF shelf's turnover |
+| `const PRES_Q: f32 = 1.0` (`dsp`) | – |
+| `struct Settings` (`dsp`) | – |
+| `fn clamped(self) -> Self` (`dsp`, `Settings`) | every switch inside its travel |
+| `struct M402B` (`dsp`) | – |
+| `fn new(sample_rate: f32) -> Self` (`dsp`, `M402B`) | – |
+| `fn set_sample_rate(&mut self, r: f32)` (`dsp`, `M402B`) | – |
+| `fn reset(&mut self)` (`dsp`, `M402B`) | – |
+| `fn settings(&self) -> Settings` (`dsp`, `M402B`) | – |
+| `fn set(&mut self, s: Settings)` (`dsp`, `M402B`) | – |
+| `fn process(&mut self, chans: &mut [&mut [f32]])` (`dsp`, `M402B`) | – |
+| `const MAX_CH: usize = 16` (`eq`) | – |
+| `enum Shape` (`eq`) | – |
+| `struct Section` (`eq`) | One EQ section on every channel. |
+| `fn set(&mut self, shape: Shape, hz: f32, q: f32, gain_db: f32, rate: f32)` (`eq`, `Section`) | RBJ cookbook coefficients; `q` is the bell's Q (shelves use slope 1). |
+| `fn run(&mut self, ch: usize, x: f32) -> f32` (`eq`, `Section`) | Transposed direct form II, one sample on channel `ch`. |
+| `fn off(&mut self)` (`eq`, `Section`) | Straight through (a section switched out). |
+| `fn reset(&mut self)` (`eq`, `Section`) | – |
+| `fn ok(&mut self)` (`eq`, `Section`) | – |
+| `fn saturate(x: f32, drive_pct: f32) -> f32` (`eq`) | The 4-126 op-amp front end: unity at low level, rounding off as it is driven (0 … 100 %). |
+
+</details>
+
+Crate [`wbs-inserts`](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/blob/main/inserts/src/m466s.rs). The code states no latency.
+
+| Public item | What it does |
+|---|---|
+| `struct Settings` (`m466s`) | – |
+| `struct M466S` (`m466s`) | – |
+| `fn new(rate: f32) -> M466S` (`m466s`, `M466S`) | – |
+| `fn set_sample_rate(&mut self, rate: f32)` (`m466s`, `M466S`) | – |
+| `fn settings(&self) -> Settings` (`m466s`, `M466S`) | – |
+| `fn set(&mut self, s: Settings)` (`m466s`, `M466S`) | – |
+| `fn process(&mut self, chans: &mut [&mut [f32]])` (`m466s`, `M466S`) | – |
+| `struct Insert` (`m466s`) | – |
+
+Insert id: `M464`, `M462`, `M404`, `M462A`, `M462B`, `M402B` and `M466S`, in the list `MODULES` of [`wbs-inserts`](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts). Each one has the same hooks there (`Dsp`): `process`, `settings`, `set`, `meters`.
+
+### Face
+
+<details>
+<summary>31 exports</summary>
+
+| Export | File | What it is |
+|---|---|---|
+| `const M402B` | [web/M402B.ts](web/M402B.ts) | The M402B face. |
+| `const M404` | [web/M404.ts](web/M404.ts) | The M404 face. |
+| `const M462` | [web/M462.ts](web/M462.ts) | The M462 face. |
+| `const M462A` | [web/M462A.ts](web/M462A.ts) | The M462A face. |
+| `const M462B` | [web/M462B.ts](web/M462B.ts) | The M462B face. |
+| `const M464` | [web/M464.ts](web/M464.ts) | The M464 face. |
+| `const M466S` | [web/M466S.ts](web/M466S.ts) | The M466S face. |
+| `const FILTER_FACES` | [web/index.ts](web/index.ts) | All the faces of the FILTERS bucket, in bucket order. |
+| `class FiltersView` | [web/index.ts](web/index.ts) | The FILTERS view. |
+| `const hzs` | [web/kit.ts](web/kit.ts) | Gives the legends of a list of frequencies in Hz (1000 → "1k"); position `off` reads "OFF". |
+| `const cut` | [web/kit.ts](web/kit.ts) | Makes an eleven-position cut switch, drawn as its knob. |
+| `const IN_AT` | [web/kit.ts](web/kit.ts) | The height of the IN row as a fraction of the panel, from the top. |
+| `const inY` | [web/kit.ts](web/kit.ts) | Gives the height in mm of the IN row on panel `p`. |
+| `const eq` | [web/kit.ts](web/kit.ts) | Writes "EQ" letter over letter, to the left of the key at `keyX`. |
+| `const keyName` | [web/kit.ts](web/kit.ts) | Writes the short name `s` of a module letter over letter beside its on key at `at` (left of it, or `right`), the gap `gap` mm from the key's centre: EQ on the … |
+| `const inRow` | [web/kit.ts](web/kit.ts) | Makes the IN row of a panel `w` mm wide: "EQ", the key, a wire, and the lamp. |
+| `const V462` | [web/kit.ts](web/kit.ts) | The scales of the M462 (702 units) and of the M462A / M462B (770 units). |
+| `const vAt` | [web/kit.ts](web/kit.ts) | Changes plugin units (`across`, `down`) to panel mm (x across, y up). |
+| `const along` | [web/kit.ts](web/kit.ts) | Gives the value at place `t` (0 … 1) along the travel of a knob. |
+| `const vKnob` | [web/kit.ts](web/kit.ts) | Makes a knob at plugin units, large or small, with its scale at places along the travel. |
+| `const vPush` | [web/kit.ts](web/kit.ts) | Makes a push key at plugin units. |
+| `const vText` | [web/kit.ts](web/kit.ts) | Makes a text at plugin units, with its size in plugin units. |
+| `const vWire` | [web/kit.ts](web/kit.ts) | Makes a wire between two points in plugin units. |
+| `const DROP` | [web/kit.ts](web/kit.ts) | The drop of an elbow, in plugin units: from the frequency control (50) to the gain knob (126). |
+| `const vElbow` | [web/kit.ts](web/kit.ts) | Makes the wire from a frequency control to its gain knob: across, then 90° down to the name of the band, which stands at the 0 of the gain knob, in place of the figure. |
+| `const gains` | [web/kit.ts](web/kit.ts) | Gives `n` gain positions, `pitch` apart, from `first`. |
+| `const GAIN14` | [web/kit.ts](web/kit.ts) | The scale legends of a ±14 dB gain knob. |
+| `const dB` | [web/kit.ts](web/kit.ts) | Gives a gain range of ±`max` dB in 0.5 dB steps. |
+| `const Hz` | [web/kit.ts](web/kit.ts) | Gives a log frequency range in Hz. |
+| `const HF_AT` | [web/kit.ts](web/kit.ts) | The heights of the HF and LF gains, as fractions of the panel from the top. |
+| `const downAt` | [web/kit.ts](web/kit.ts) | Changes a fraction `f` of the way down panel `p` to plugin down units. |
+
+</details>
+
+The bucket shell of the XTM (`src/modules/insert-rack.ts`) draws the panel and puts `data-ir-mod="<id>"` and `data-ir-key="<setting>"` on each control. The settings on this face: `hf`, `hf_in`, `lf`, `lf_in`, `hf_bell`, `hf_gain_db`, `hf_hz`, `mf_q_high`, `mf_gain_db`, `mf_hz`, `lf_bell`, `lf_gain_db`, `lf_hz`, `eq_in`, `mode`, `eq_on`, `hf_10k`, `mid_hz`, `mid_gain_db`, `mid_q`, `lf_150`, `lf_shelf`, `drive_pct`, `hmf_q`, `hmf_hz`, `hmf_gain_db`, `lmf_q`, `lmf_hz`, `lmf_gain_db`, `pres_f`, `pres`, `lf_f`, `lf_cut`, `reduction_db`, `nr`, `rls_ms`, `thld_db`, `learn`, `adapt`, `smooth`, `hum`, `hum60`.
+<!-- /made:hooks -->
+
+## Build with it
+
+<!-- made:build -->
+In `Cargo.toml`:
+
+```toml
+[dependencies]
+wbs-m462 = { git = "https://github.com/WardBeckSystems/MODULES.FILTERS.M462-Equalizer-Module", default-features = false }
+```
+
+The example [docs/example.rs](docs/example.rs):
+
+```rust
+use wbs_m462::dsp::{Settings, M462};
+
+fn rms(x: &[f32]) -> f32 {
+    (x.iter().map(|v| v * v).sum::<f32>() / x.len() as f32).sqrt()
+}
+
+fn main() {
+    let mut eq = M462::new(48_000.0);
+    eq.set(Settings { hf_bell: true, hf_hz: 8_000.0, hf_gain_db: 6.0, ..Settings::default() });
+    let mut tone: Vec<f32> = (0..48_000).map(|i| 0.1 * (i as f32 * std::f32::consts::PI / 3.0).sin()).collect(); // 8 kHz
+    let before = rms(&tone);
+    eq.process(&mut [&mut tone]);
+    println!("{:+.1} dB", 20.0 * (rms(&tone) / before).log10()); // +6.0 dB
+}
+```
+
+Build and test:
+
+```sh
+# the face, in the XTM
+git clone --recurse-submodules https://github.com/WardBeckSystems/XTM.WBSps.ca && cd XTM.WBSps.ca
+npm install && npx vite
+```
+<!-- /made:build -->
+
 ## Reuse it
+
+<!-- made:reuse -->
+- **As a crate**: the DSP is [`wbs-m464`](https://github.com/WardBeckSystems/MODULES.FILTERS.M464-High-Pass-Low-Pass-Filter/tree/main/SOFTWARE/plugin/src), [`wbs-m462`](https://github.com/WardBeckSystems/MODULES.FILTERS.M462-Equalizer-Module/tree/main/SOFTWARE/plugin/src), [`wbs-m404`](https://github.com/WardBeckSystems/MODULES.FILTERS.M404-Equalizer/tree/main/SOFTWARE/plugin/src), [`wbs-m462a`](https://github.com/WardBeckSystems/MODULES.FILTERS.M462A-Equalizer-Module/tree/main/SOFTWARE/plugin/src), [`wbs-m462b`](https://github.com/WardBeckSystems/MODULES.FILTERS.M462B-Equalizer-Module/tree/main/SOFTWARE/plugin/src), [`wbs-m402b`](https://github.com/WardBeckSystems/MODULES.FILTERS.M402B-Effects-Equalizer/tree/main/SOFTWARE/plugin/src) and [`wbs-inserts`](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/blob/main/inserts/src/m466s.rs), in repos of their own.
+- **As an insert**: `M464`, `M462`, `M404`, `M462A`, `M462B`, `M402B` and `M466S` are ids of [`wbs-inserts`](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts). The Audio Tap runs it on any flow (`/api/racks`), and the same DSP runs in a browser as WebAssembly ([`web-dsp`](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/web-dsp)).
+- **As a plugin**: `M466S` is in the bundle `wbs-modules` (VST3, CLAP): `cargo xtask bundle wbs-modules --release` in [Ward-Beck-Plugin-Core](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core).
+- **As a plugin** (VST3, CLAP, standalone): [MODULES.FILTERS.M464-High-Pass-Low-Pass-Filter](https://github.com/WardBeckSystems/MODULES.FILTERS.M464-High-Pass-Low-Pass-Filter/releases/latest), [MODULES.FILTERS.M462-Equalizer-Module](https://github.com/WardBeckSystems/MODULES.FILTERS.M462-Equalizer-Module/releases/latest), [MODULES.FILTERS.M404-Equalizer](https://github.com/WardBeckSystems/MODULES.FILTERS.M404-Equalizer/releases/latest), [MODULES.FILTERS.M462A-Equalizer-Module](https://github.com/WardBeckSystems/MODULES.FILTERS.M462A-Equalizer-Module/releases/latest), [MODULES.FILTERS.M462B-Equalizer-Module](https://github.com/WardBeckSystems/MODULES.FILTERS.M462B-Equalizer-Module/releases/latest), [MODULES.FILTERS.M402B-Effects-Equalizer](https://github.com/WardBeckSystems/MODULES.FILTERS.M402B-Effects-Equalizer/releases/latest).
+- **As a face**: the XTM mounts this repo as `Filters.WBSps.ca/`. The face imports the parts that it shares (the module shell, the dot screens) from the `src/` of the XTM, so it runs inside the XTM or a page with that folder. The XTM uses it so (`src/views/data-stream-view.ts`):
+
+  ```ts
+  import { FILTER_FACES } from '../../Filters.WBSps.ca/web';
+  ```
+- **Licence**: Apache 2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)). Keep the notices. Ward-Beck Systems is a trademark; the licence does not cover the name.
+<!-- /made:reuse -->
 
 This repo holds only faces. The DSP of each module is a crate of its own:
 
@@ -79,6 +664,34 @@ This repo holds only faces. The DSP of each module is a crate of its own:
 | M401 (insert id M466S) | `wbs-inserts` | [Ward-Beck-Plugin-Core](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts) |
 
 `kit.ts` holds the parts for a new filter face: the cut switch, the IN row and the elbow wires.
+
+## Test
+
+<!-- made:test -->
+The tests and the procedure by hand: [TEST.md](TEST.md). From the XTM's folder:
+
+```sh
+node tools/module-test.mjs Filters.WBSps.ca
+```
+<!-- /made:test -->
+
+[TEST.md](TEST.md) holds the test procedure and the link check.
+
+## Buckets
+
+| Bucket | Modules |
+|---|---|
+| 1 | Four pairs M464 + M462, then two M466S |
+| 2 | Four pairs M404 + M462A, then two M462B |
+| 3 | Four pairs M404 + M402B, then two M466S |
+
+## The faces
+
+- The M464 and the M404 come from the hole traces and the drawings of their repos.
+- The M462, M462A and M462B copy their VST3 / CLAP faces. A square elbow wire goes from the frequency of each band
+  to its gain knob. The name of the band is in the wire, at the 0 of the gain knob. The gains
+  are on the right. The Qs are below their frequencies.
+- The M402B follows the 400-series style guide: concentric switches with a winged frequency ring.
 
 ## Files
 
@@ -98,10 +711,6 @@ This repo holds only faces. The DSP of each module is a crate of its own:
 The XTM's `src/modules/insert-rack.ts` draws and controls the faces. `src/modules/deep-panel.ts` draws the deep
 settings. The M466S gets `across` from the shell (`src/modules/insert-kit.ts`). Other racks get the M462, M462A,
 M462B and `inY` from the shell (`src/modules/insert-faces.ts`, `src/modules/insert-kit.ts`).
-
-## Test
-
-[TEST.md](TEST.md) holds the test procedure and the link check.
 
 ## Licence
 
