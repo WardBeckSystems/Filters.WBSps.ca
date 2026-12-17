@@ -63,72 +63,71 @@ Open the XTM at [#filters](https://xtm.wbsps.ca/#filters), [#filters-2](https://
 
 **M464 High Pass Low Pass Filter**
 
-1. PUSH the bottom screw. PICK the source.
-2. PUSH the screw again to close it.
-3. PUSH LF until its lamp lights.
-4. TURN the green knob to cut more lows.
-5. PUSH HF until its lamp lights.
-6. TURN the red knob to cut more highs.
-7. LISTEN at an M470W: PICK the .Filtered flow.
+1. PUSH the bottom screw.
+2. PICK the source at RECEIVER.
+3. PUSH the screw again to close it.
+4. PUSH LF until its lamp lights.
+5. TURN the green knob to cut more lows.
+6. LISTEN to the .Filtered flow at an M470W.
 
 **M462 Equalizer**
 
-1. PUSH the bottom screw. PICK the source.
-2. PUSH the screw again to close it.
-3. PUSH EQ until its lamp lights.
-4. TURN a small knob to pick the frequency.
-5. TURN HF, MF or LF for the level.
-6. PUSH BELL for a peak, not a shelf.
-7. LISTEN at an M470W: PICK the .Equalized flow.
+1. PUSH the bottom screw.
+2. PICK the source at RECEIVER.
+3. PUSH the screw again to close it.
+4. PUSH EQ until its lamp lights.
+5. TURN a small knob to pick the frequency.
+6. TURN HF, MF or LF for the level.
+7. LISTEN to the .Equalized flow at an M470W.
 
 **M404 Hi-Lo Pass Equalizer**
 
-1. PUSH the bottom screw. PICK the source.
-2. PUSH the screw again to close it.
-3. PUSH EQ until its lamp lights.
-4. SET the middle knob to BOTH.
-5. TURN LF CUT to cut the lows.
-6. TURN HF CUT to cut the highs.
-7. LISTEN at an M470W: PICK the .Filtered flow.
+1. PUSH the bottom screw.
+2. PICK the source at RECEIVER.
+3. PUSH the screw again to close it.
+4. PUSH EQ until its lamp lights.
+5. SET the middle knob to BOTH.
+6. TURN LF CUT to cut the lows.
+7. LISTEN to the .Filtered flow at an M470W.
 
 **M462A Equalizer Module**
 
-1. PUSH the bottom screw. PICK the source.
-2. PUSH the screw again to close it.
-3. PUSH EQ until its lamp lights.
-4. TURN the left yellow knob for MID frequency.
-5. TURN HF, MID or LF for the level.
-6. TURN Q to make MID narrow or wide.
-7. LISTEN at an M470W: PICK the .Equalized flow.
+1. PUSH the bottom screw.
+2. PICK the source at RECEIVER.
+3. PUSH the screw again to close it.
+4. PUSH EQ until its lamp lights.
+5. TURN the left yellow knob for MID frequency.
+6. TURN HF, MID or LF for the level.
+7. LISTEN to the .Equalized flow at an M470W.
 
 **M462B Parametric EQ**
 
-1. PUSH the bottom screw. PICK the source.
-2. PUSH the screw again to close it.
-3. PUSH EQ until its lamp lights.
-4. TURN a left knob to pick the frequency.
-5. TURN the right knob for the level.
-6. TURN Q to make HMF or LMF narrow.
-7. LISTEN at an M470W: PICK the .Equalized flow.
+1. PUSH the bottom screw.
+2. PICK the source at RECEIVER.
+3. PUSH the screw again to close it.
+4. PUSH EQ until its lamp lights.
+5. TURN a left knob to pick the frequency.
+6. TURN the right knob for the level.
+7. LISTEN to the .Equalized flow at an M470W.
 
 **M402B Effects Equalizer**
 
-1. PUSH the bottom screw. PICK the source.
-2. PUSH the screw again to close it.
-3. TURN the outer ring to pick the frequency.
-4. TURN HF, PRES or LF for the level.
-5. PUSH the LF key to cut the lows.
-6. WATCH its lamp light.
-7. LISTEN at an M470W: PICK the .Equalized flow.
+1. PUSH the bottom screw.
+2. PICK the source at RECEIVER.
+3. PUSH the screw again to close it.
+4. TURN the outer ring to pick the frequency.
+5. TURN HF, PRES or LF for the level.
+6. PUSH the LF key to cut the lows.
+7. LISTEN to the .Equalized flow at an M470W.
 
 **M401 Noise Suppressor**
 
-1. PUSH the bottom screw. PICK the source.
-2. PUSH the screw again to close it.
-3. PUSH LEARN while only the noise plays.
-4. PUSH LEARN again to use what it learned.
-5. TURN REDUCTION to take away more noise.
-6. PUSH HUM if you hear mains hum.
+1. PUSH the bottom screw.
+2. PICK the source at RECEIVER.
+3. PUSH the screw again to close it.
+4. PUSH LEARN while only the noise plays.
+5. PUSH LEARN again to use what it learned.
+6. TURN REDUCTION to take away more noise.
 7. WATCH 6 and 12 light: the noise drops.
 <!-- /made:use -->
 

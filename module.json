@@ -11,13 +11,12 @@
       "engine": { "plugin": "racks", "device": "M464.*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [
-        "PUSH the bottom screw. PICK the source.",
+        "PUSH the bottom screw.",
+        "PICK the source at RECEIVER.",
         "PUSH the screw again to close it.",
         "PUSH LF until its lamp lights.",
         "TURN the green knob to cut more lows.",
-        "PUSH HF until its lamp lights.",
-        "TURN the red knob to cut more highs.",
-        "LISTEN at an M470W: PICK the .Filtered flow."
+        "LISTEN to the .Filtered flow at an M470W."
       ]
     },
     {
@@ -31,13 +30,13 @@
       "engine": { "plugin": "racks", "device": "M462.*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [
-        "PUSH the bottom screw. PICK the source.",
+        "PUSH the bottom screw.",
+        "PICK the source at RECEIVER.",
         "PUSH the screw again to close it.",
         "PUSH EQ until its lamp lights.",
         "TURN a small knob to pick the frequency.",
         "TURN HF, MF or LF for the level.",
-        "PUSH BELL for a peak, not a shelf.",
-        "LISTEN at an M470W: PICK the .Equalized flow."
+        "LISTEN to the .Equalized flow at an M470W."
       ]
     },
     {
@@ -51,13 +50,13 @@
       "engine": { "plugin": "racks", "device": "M404.*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [
-        "PUSH the bottom screw. PICK the source.",
+        "PUSH the bottom screw.",
+        "PICK the source at RECEIVER.",
         "PUSH the screw again to close it.",
         "PUSH EQ until its lamp lights.",
         "SET the middle knob to BOTH.",
         "TURN LF CUT to cut the lows.",
-        "TURN HF CUT to cut the highs.",
-        "LISTEN at an M470W: PICK the .Filtered flow."
+        "LISTEN to the .Filtered flow at an M470W."
       ]
     },
     {
@@ -71,13 +70,13 @@
       "engine": { "plugin": "racks", "device": "M462A.*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [
-        "PUSH the bottom screw. PICK the source.",
+        "PUSH the bottom screw.",
+        "PICK the source at RECEIVER.",
         "PUSH the screw again to close it.",
         "PUSH EQ until its lamp lights.",
         "TURN the left yellow knob for MID frequency.",
         "TURN HF, MID or LF for the level.",
-        "TURN Q to make MID narrow or wide.",
-        "LISTEN at an M470W: PICK the .Equalized flow."
+        "LISTEN to the .Equalized flow at an M470W."
       ]
     },
     {
@@ -91,13 +90,13 @@
       "engine": { "plugin": "racks", "device": "M462B.*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [
-        "PUSH the bottom screw. PICK the source.",
+        "PUSH the bottom screw.",
+        "PICK the source at RECEIVER.",
         "PUSH the screw again to close it.",
         "PUSH EQ until its lamp lights.",
         "TURN a left knob to pick the frequency.",
         "TURN the right knob for the level.",
-        "TURN Q to make HMF or LMF narrow.",
-        "LISTEN at an M470W: PICK the .Equalized flow."
+        "LISTEN to the .Equalized flow at an M470W."
       ]
     },
     {
@@ -111,13 +110,13 @@
       "engine": { "plugin": "racks", "device": "M402B.*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [
-        "PUSH the bottom screw. PICK the source.",
+        "PUSH the bottom screw.",
+        "PICK the source at RECEIVER.",
         "PUSH the screw again to close it.",
         "TURN the outer ring to pick the frequency.",
         "TURN HF, PRES or LF for the level.",
         "PUSH the LF key to cut the lows.",
-        "WATCH its lamp light.",
-        "LISTEN at an M470W: PICK the .Equalized flow."
+        "LISTEN to the .Equalized flow at an M470W."
       ]
     },
     {
@@ -131,12 +130,12 @@
       "engine": { "plugin": "racks", "device": "M466S.*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [
-        "PUSH the bottom screw. PICK the source.",
+        "PUSH the bottom screw.",
+        "PICK the source at RECEIVER.",
         "PUSH the screw again to close it.",
         "PUSH LEARN while only the noise plays.",
         "PUSH LEARN again to use what it learned.",
         "TURN REDUCTION to take away more noise.",
-        "PUSH HUM if you hear mains hum.",
         "WATCH 6 and 12 light: the noise drops."
       ]
     }
