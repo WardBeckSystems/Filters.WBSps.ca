@@ -3,75 +3,75 @@
   "modules": [
     {
       "model": "M404",
-      "keys": 2,
+      "keys": 1,
       "lit": [
-        1
+        0
       ],
       "dm": []
     },
     {
       "model": "M402B",
-      "keys": 2,
+      "keys": 1,
       "lit": [],
       "dm": []
     },
     {
       "model": "M404",
-      "keys": 2,
+      "keys": 1,
       "lit": [
-        1
+        0
       ],
       "dm": []
     },
     {
       "model": "M402B",
-      "keys": 2,
+      "keys": 1,
       "lit": [],
       "dm": []
     },
     {
       "model": "M404",
-      "keys": 2,
+      "keys": 1,
       "lit": [
-        1
+        0
       ],
       "dm": []
     },
     {
       "model": "M402B",
-      "keys": 2,
+      "keys": 1,
       "lit": [],
       "dm": []
     },
     {
       "model": "M404",
-      "keys": 2,
+      "keys": 1,
       "lit": [
-        1
+        0
       ],
       "dm": []
     },
     {
       "model": "M402B",
-      "keys": 2,
+      "keys": 1,
       "lit": [],
       "dm": []
     },
     {
       "model": "M401",
-      "keys": 6,
+      "keys": 5,
       "lit": [
-        1,
-        3
+        0,
+        2
       ],
       "dm": []
     },
     {
       "model": "M401",
-      "keys": 6,
+      "keys": 5,
       "lit": [
-        1,
-        3
+        0,
+        2
       ],
       "dm": []
     }
