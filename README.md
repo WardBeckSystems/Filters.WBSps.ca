@@ -170,7 +170,7 @@ they need the Tap.
 | M466S | in | any MXL flow (RECEIVER) | 1 … 64 | the rate of the flow |
 | M466S | out | `wbs-rack-m466s`, named `<source>.Denoised` | as the input | as the input |
 
-Control by a protocol: each line of [Parameters](#parameters) has the same path in NMOS IS-12, NMOS IS-07 (a tally), Ember+ and SMPTE ST 2138. By RPC, `racks/m464/lf` is `GetRacksM464Lf` and `SetRacksM464Lf`.
+Control by a protocol: each line of [Parameters](#parameters) has the same path in NMOS IS-12, NMOS IS-07 (a tally), Ember+ and SMPTE ST 2138. By RPC, `racks/m464/lf` is `GetRacksM464Lf` and `SetRacksM464Lf`; by OSC, the address `/racks/m464/lf`.
 <!-- /made:io -->
 
 ## API
