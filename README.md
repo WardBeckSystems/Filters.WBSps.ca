@@ -1,4 +1,4 @@
-# Filters.WBSps.ca: the FILTERS bucket
+# M462-Filters.WBSps.ca: the FILTERS bucket
 
 <!-- made:top -->
 | Module | What it does | Live module | Archive document | Core code |
