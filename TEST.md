@@ -16,7 +16,7 @@ The command uses [test/module-test.json](test/module-test.json). It checks these
 | Check | What it checks |
 |---|---|
 | Links | Each link in the Markdown and HTML of this repo goes to a file that git tracks, and each `#anchor` goes to a heading. |
-| The XTM, headless, on PROCESSING → FILTERS | Min. 10 modules. The M464, M462, M404, M462A, M462B and M402B show. No part is outside its module. No script error. |
+| The XTM, headless, on PROCESSING → FILTERS | Min. 10 modules. The M464, M462, M404, M462A, M462B and M402B show. Buckets 2 and 3 are opened too, and each of their modules shows. No part is outside its module. No script error. |
 | `GET /api/racks` (only when the Tap answers on :8467) | Status 200, JSON with the keys `modules` and `racks` |
 
 Exit 0: each check passed or was skipped. On a failure, the reason is below the summary table. The screenshot is in

@@ -40,7 +40,8 @@ const M462_PANEL: Panel = {
     vKnob(V462, dB('hf_gain_db', 15), ...m(G_HF, 112), true, 'red', GAIN15, 11),
     vKnob(V462, Hz('hf_hz', 1600, 24000), ...m(G_HF + F_UP, 45), false, 'red', [[0, '1.6'], [0.3, '4'], [0.6, '10'], [1, '24']], 8),
     // MF (yellow): HI Q, gain, frequency.
-    vText(V462, ...m(G_MF - 17, 19), 'H', 11), vText(V462, ...m(G_MF - 17, 72), 'L', 11), vText(V462, ...m(G_MF + 20, 45), 'Q', 12),
+    // The Q is clear of the key, and the L is clear of the 10 of the gain.
+    vText(V462, ...m(G_MF - 19, 28), 'H', 11), vText(V462, ...m(G_MF - 19, 62), 'L', 11), vText(V462, ...m(G_MF + 25, 45), 'Q', 12),
     vPush(V462, 'mf_q_high', 'MF HI Q', ...m(G_MF, 45), false, 'white'),
     vKnob(V462, dB('mf_gain_db', 15), ...m(G_MF, 112), true, 'yellow', GAIN15, 11),
     vKnob(V462, Hz('mf_hz', 400, 5400), ...m(G_MF + F_UP, 45), false, 'yellow', [[0, '.4'], [0.35, '1.2'], [0.7, '3'], [1, '5.4']], 8),

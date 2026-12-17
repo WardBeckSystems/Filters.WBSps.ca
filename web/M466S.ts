@@ -49,9 +49,10 @@ const M466S_PANEL: Panel = {
     // THLD.
     { kind: 'knob', flute: true, key: 'thld_db', label: 'THLD', at: [33.53, 181.17], d: 11, cap: 'black', min: -10, max: 20, step: 0.5, unit: 'dB',
       scale: [[-10, '-10'], [0, '0'], [10, '+10'], [20, '+20']] },
-    { kind: 'text', at: [34, 170.8], s: 'THLD' },
+    { kind: 'text', at: [34, 169.2], s: 'THLD' },
     // LEARN (black, with its amber lamp), ADAPT (white), SMOOTH (the large black knob).
-    { kind: 'led', label: 'LEARNING', at: [4.2, 122.8], colour: 'amber', meter: 'learning', size: 3.4 },
+    // The lamp is above its key: on the left it covered the L of LEARN.
+    { kind: 'led', label: 'LEARNING', at: [10.79, 124.6], colour: 'amber', meter: 'learning', size: 3.4 },
     { kind: 'push', key: 'learn', label: 'LEARN (in: learn the noise, play only the noise; out: use it)', at: [10.79, 115.58], d: 9.2, colour: 'black' },
     { kind: 'text', at: [3, 115.58], s: 'LEARN', size: 2.3, down: true },
     { kind: 'push', key: 'adapt', label: 'ADAPT (follow the noise all the time)', at: [10.87, 99.51], d: 9.2, colour: 'white' },

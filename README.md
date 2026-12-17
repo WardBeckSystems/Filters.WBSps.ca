@@ -6,6 +6,7 @@ inserts on the inputs of the router.
 - The XTM shows it under **PROCESSING → FILTERS**.
 - The [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) runs the DSP
   (`apps/inserts/src/racks.rs`, `/api/racks`).
+- Use a cut filter first and an equaliser after it: the signal goes through the bucket from left to right.
 
 | Module | Name | Face |
 |---|---|---|
@@ -33,6 +34,12 @@ inserts on the inputs of the router.
   are on the right. The Qs are below their frequencies.
 - The M402B follows the 400-series style guide: concentric switches with a winged frequency ring.
 
+## How to use
+
+The guide of each module is in [module.json](module.json). The output of one module can be the source of the next one:
+pick it at RECEIVER. An M404, M462, M462A, M462B or M402B with each gain at 0 and each cut at OFF is ready: turn one knob
+and listen.
+
 ## Controls
 
 | Control | What it does |
@@ -57,11 +64,27 @@ GET  /api/racks    {modules, racks}
 POST /api/racks    the settings of one module (see src/audio/engine/racks.ts in the XTM)
 ```
 
+## Reuse it
+
+This repo holds only faces. The DSP of each module is a crate of its own:
+
+| Face | Crate | Repo |
+|---|---|---|
+| M464 | `wbs-m464` | [MODULES.FILTERS.M464-High-Pass-Low-Pass-Filter](https://github.com/WardBeckSystems/MODULES.FILTERS.M464-High-Pass-Low-Pass-Filter/tree/main/SOFTWARE/plugin) |
+| M404 | `wbs-m404` | [MODULES.FILTERS.M404-Equalizer](https://github.com/WardBeckSystems/MODULES.FILTERS.M404-Equalizer/tree/main/SOFTWARE/plugin) |
+| M462 | `wbs-m462` | [MODULES.FILTERS.M462-Equalizer-Module](https://github.com/WardBeckSystems/MODULES.FILTERS.M462-Equalizer-Module/tree/main/SOFTWARE/plugin) |
+| M462A | `wbs-m462a` | [MODULES.FILTERS.M462A-Equalizer-Module](https://github.com/WardBeckSystems/MODULES.FILTERS.M462A-Equalizer-Module/tree/main/SOFTWARE/plugin) |
+| M462B | `wbs-m462b` | [MODULES.FILTERS.M462B-Equalizer-Module](https://github.com/WardBeckSystems/MODULES.FILTERS.M462B-Equalizer-Module/tree/main/SOFTWARE/plugin) |
+| M402B | `wbs-m402b` | [MODULES.FILTERS.M402B-Effects-Equalizer](https://github.com/WardBeckSystems/MODULES.FILTERS.M402B-Effects-Equalizer/tree/main/SOFTWARE/plugin) |
+| M401 (insert id M466S) | `wbs-inserts` | [Ward-Beck-Plugin-Core](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts) |
+
+`kit.ts` holds the parts for a new filter face: the cut switch, the IN row and the elbow wires.
+
 ## Files
 
 | File | Job |
 |---|---|
-| `web/index.ts` | The three racks (`FILTER_FACES`) and `FiltersView` |
+| `web/index.ts` | The three buckets (`FILTER_FACES`) and `FiltersView` |
 | `web/kit.ts` | The panel parts that the faces share: cut switches, the IN row, plugin units to mm, elbows, gain ranges |
 | `web/M464.ts` | The M464 face |
 | `web/M404.ts` | The M404 face |
@@ -76,7 +99,9 @@ The XTM's `src/modules/insert-rack.ts` draws and controls the faces. `src/module
 settings. The M466S gets `across` from the shell (`src/modules/insert-kit.ts`). Other racks get the M462, M462A,
 M462B and `inY` from the shell (`src/modules/insert-faces.ts`, `src/modules/insert-kit.ts`).
 
-Test procedure and link check: [TEST.md](TEST.md).
+## Test
+
+[TEST.md](TEST.md) holds the test procedure and the link check.
 
 ## Licence
 

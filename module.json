@@ -1,6 +1,26 @@
 {
   "modules": [
     {
+      "model": "M464",
+      "name": "High Pass Low Pass Filter",
+      "does": "CUTS THE LOWS AND THE HIGHS",
+      "view": "filters",
+      "archive": "M464",
+      "from": null,
+      "core": { "repo": "WardBeckSystems/MODULES.FILTERS.M464-High-Pass-Low-Pass-Filter", "path": "SOFTWARE/plugin/src", "crate": "wbs-m464" },
+      "engine": { "plugin": "racks", "device": "M464.*" },
+      "io": { "in": "audio", "out": "audio" },
+      "guide": [
+        "PUSH the bottom screw to open RECEIVER.",
+        "PICK the source at RECEIVER.",
+        "PUSH LF until its lamp lights.",
+        "TURN the green knob to cut more lows.",
+        "PUSH HF until its lamp lights.",
+        "TURN the red knob to cut more highs.",
+        "LISTEN: rumble and hiss go."
+      ]
+    },
+    {
       "model": "M462",
       "name": "Equalizer",
       "does": "HF, MF AND LF EQUALIZER",
@@ -13,11 +33,111 @@
       "guide": [
         "PUSH the bottom screw to open RECEIVER.",
         "PICK the source at RECEIVER.",
-        "PUSH EQ. Its lamp lights.",
+        "PUSH EQ until its lamp lights.",
         "TURN a small knob to pick the frequency.",
         "TURN HF, MF or LF for the level.",
         "PUSH BELL for a peak, not a shelf.",
         "LISTEN: the tone changes."
+      ]
+    },
+    {
+      "model": "M404",
+      "name": "Hi-Lo Pass Equalizer",
+      "does": "LF CUT AND HF CUT, OR ONE ALONE",
+      "view": "filters",
+      "archive": "M404",
+      "from": null,
+      "core": { "repo": "WardBeckSystems/MODULES.FILTERS.M404-Equalizer", "path": "SOFTWARE/plugin/src", "crate": "wbs-m404" },
+      "engine": { "plugin": "racks", "device": "M404.*" },
+      "io": { "in": "audio", "out": "audio" },
+      "guide": [
+        "PUSH the bottom screw to open RECEIVER.",
+        "PICK the source at RECEIVER.",
+        "PUSH EQ until its lamp lights.",
+        "SET the middle knob to BOTH.",
+        "TURN LF CUT to cut the lows.",
+        "TURN HF CUT to cut the highs.",
+        "LISTEN: the lows and highs go."
+      ]
+    },
+    {
+      "model": "M462A",
+      "name": "Equalizer Module",
+      "does": "HF, SWEPT MID AND LF, WITH OPAMP SAT",
+      "view": "filters",
+      "archive": "M462A",
+      "from": null,
+      "core": { "repo": "WardBeckSystems/MODULES.FILTERS.M462A-Equalizer-Module", "path": "SOFTWARE/plugin/src", "crate": "wbs-m462a" },
+      "engine": { "plugin": "racks", "device": "M462A.*" },
+      "io": { "in": "audio", "out": "audio" },
+      "guide": [
+        "PUSH the bottom screw to open RECEIVER.",
+        "PICK the source at RECEIVER.",
+        "PUSH EQ until its lamp lights.",
+        "TURN the left yellow knob for MID frequency.",
+        "TURN HF, MID or LF for the level.",
+        "TURN Q to make MID narrow or wide.",
+        "LISTEN: the tone changes."
+      ]
+    },
+    {
+      "model": "M462B",
+      "name": "Parametric EQ",
+      "does": "FOUR SWEPT BANDS: HF, HMF, LMF AND LF",
+      "view": "filters",
+      "archive": "M462B",
+      "from": null,
+      "core": { "repo": "WardBeckSystems/MODULES.FILTERS.M462B-Equalizer-Module", "path": "SOFTWARE/plugin/src", "crate": "wbs-m462b" },
+      "engine": { "plugin": "racks", "device": "M462B.*" },
+      "io": { "in": "audio", "out": "audio" },
+      "guide": [
+        "PUSH the bottom screw to open RECEIVER.",
+        "PICK the source at RECEIVER.",
+        "PUSH EQ until its lamp lights.",
+        "TURN a left knob to pick the frequency.",
+        "TURN the right knob for the level.",
+        "TURN Q to make HMF or LMF narrow.",
+        "LISTEN: the tone changes."
+      ]
+    },
+    {
+      "model": "M402B",
+      "name": "Effects Equalizer",
+      "does": "HF, PRES AND LF, WITH LF CUT",
+      "view": "filters",
+      "archive": "M402B",
+      "from": null,
+      "core": { "repo": "WardBeckSystems/MODULES.FILTERS.M402B-Effects-Equalizer", "path": "SOFTWARE/plugin/src", "crate": "wbs-m402b" },
+      "engine": { "plugin": "racks", "device": "M402B.*" },
+      "io": { "in": "audio", "out": "audio" },
+      "guide": [
+        "PUSH the bottom screw to open RECEIVER.",
+        "PICK the source at RECEIVER.",
+        "TURN the outer ring to pick the frequency.",
+        "TURN HF, PRES or LF for the level.",
+        "PUSH the LF key to cut the lows.",
+        "WATCH its lamp light.",
+        "LISTEN: the tone changes."
+      ]
+    },
+    {
+      "model": "M401",
+      "name": "Noise Suppressor",
+      "does": "SPECTRAL NOISE REDUCTION AND HUM FILTER",
+      "view": "filters",
+      "archive": null,
+      "from": "M401",
+      "core": { "repo": "WardBeckSystems/Ward-Beck-Plugin-Core", "path": "inserts/src/m466s.rs", "crate": "wbs-inserts" },
+      "engine": { "plugin": "racks", "device": "M466S.*" },
+      "io": { "in": "audio", "out": "audio" },
+      "guide": [
+        "PUSH the bottom screw to open RECEIVER.",
+        "PICK the source at RECEIVER.",
+        "PUSH LEARN while only the noise plays.",
+        "PUSH LEARN again to use what it learned.",
+        "TURN REDUCTION to take away more noise.",
+        "PUSH HUM if you hear mains hum.",
+        "LISTEN: the noise drops. 6 and 12 light."
       ]
     }
   ]
